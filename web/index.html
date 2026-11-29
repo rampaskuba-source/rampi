@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VLNA – Perlivá limonáda</title>
+  <meta name="description" content="VLNA. Perlivá limonáda s opravdovým ovocem, bez cukru navíc.">
+  <meta name="theme-color" content="#ff4a1c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap&subset=latin-ext" rel="stylesheet">
+  <link rel="modulepreload" href="vendor/three.module.min.js">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a href="#top" class="nav__logo" data-brand>VLNA</a>
+    <a href="#koupit" class="nav__buy">Koupit</a>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="sec hero" id="top" data-bg="#ff4a1c" data-fg="#0d0d0d">
+      <h1 class="hero__name" data-brand aria-label="VLNA">VLNA</h1>
+      <div class="hero__foot">
+        <p class="hero__tag">Perlivá limonáda.<br>Žádný kompromis.</p>
+        <p class="hero__hint"><span>Scrolluj</span><i></i></p>
+      </div>
+    </section>
+
+    <!-- PROČ -->
+    <section class="sec why" id="proc" data-bg="#0d0d0d" data-fg="#f3ede3">
+      <div class="why__inner">
+        <p class="eyebrow">01 · Proč právě <span data-brand>VLNA</span></p>
+        <h2 class="big reveal">Bublinky,<br>co mají <em>názor</em>.</h2>
+        <ol class="why__list">
+          <li class="reveal"><b>0 g</b><div><h3>Žádný přidaný cukr</h3><p>Sladkost jen z ovoce. Žádná sladidla, žádná chemie po těle.</p></div></li>
+          <li class="reveal"><b>30 %</b><div><h3>Opravdová šťáva</h3><p>Třetina plechovky je lisované ovoce. Poznáš to od prvního loku.</p></div></li>
+          <li class="reveal"><b>4,2</b><div><h3>Ostré bublinky</h3><p>Sytíme víc než ostatní. Štípne, probudí, osvěží.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PŘÍCHUTĚ -->
+    <section class="sec flavors" id="prichute" data-bg="#0d0d0d" data-fg="#f3ede3">
+      <div class="flavors__sticky">
+        <div class="flavors__inner">
+          <p class="eyebrow">02 · Příchutě</p>
+          <h2 class="flavors__name" aria-live="polite">Originál</h2>
+          <p class="flavors__desc">Citron, zázvor a kapka soli. Čistá klasika, co nikdy neomrzí.</p>
+          <div class="flavors__chips" role="tablist" aria-label="Vyber příchuť"></div>
+          <p class="flavors__count"><span>01</span> / 04</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECENZE -->
+    <section class="sec reviews" id="recenze" data-bg="#f3ede3" data-fg="#0d0d0d">
+      <p class="eyebrow">03 · Recenze</p>
+      <h2 class="big reveal">Co říkají<br>ostatní.</h2>
+      <div class="reviews__grid">
+        <article class="review-slot reveal"><span>★ ★ ★ ★ ★</span><p>Místo pro recenzi</p></article>
+        <article class="review-slot reveal"><span>★ ★ ★ ★ ★</span><p>Místo pro recenzi</p></article>
+        <article class="review-slot reveal"><span>★ ★ ★ ★ ★</span><p>Místo pro recenzi</p></article>
+      </div>
+    </section>
+
+    <!-- KOUPIT -->
+    <section class="sec buy" id="koupit" data-bg="#ff4a1c" data-fg="#0d0d0d">
+      <div class="buy__inner">
+        <p class="buy__price"><b>39 Kč</b> plechovka · <b>429 Kč</b> balení 12 ks</p>
+        <a href="#koupit" class="buy__btn">Koupit<span aria-hidden="true">→</span></a>
+        <p class="buy__note">Doprava zdarma od 2 balení. Doručíme do 48 hodin.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span data-brand>VLNA</span>
+    <span>© 2026 · Perlivá limonáda</span>
+  </footer>
+
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
