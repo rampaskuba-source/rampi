@@ -36,3 +36,10 @@
 - Kritik: OPRAVIT – nákup krmítka neověřen, odhad 900–1 300 Kč z EU skladu → marže nevychází. Podmínka: nákup vč. dopravy ≤ 616 Kč, jinak teploměr.
 - Hotovo: právní texty (pravni/), web náhled „Domovík“ (web/index.html, texty.md). Nic nepublikováno.
 - Shopify obchod nezaložen – čeká na Rampiho „ano“.
+
+## 2026-11-30 – návrat k Rampiho plánu (tabule „Plán e-shopu“)
+- Hlavní produkt: aku rotační čistič s teleskopickou tyčí, prodej 990 Kč, nákup max 545 Kč, Napojse (sklad ČR, 2–5 dní). Záloha: aku vysavač do auta, ohřívač rukou.
+- Sezónní kalendář: zima ohřívač rukou, jaro vychytávky, léto ventilátor na krk, podzim LED lampy; celý rok čistič + vysavač do auta.
+- Krmítko zrušeno (nebylo v plánu). Web v2 se přestavuje na čistič.
+- Pozor: Action má základní 3v1 čistič za 189,90 Kč → web musí ukázat jasně lepší variantu (aku, teleskop, víc hlavic).
+- Shopify náhledový obchod Domovík založen; krmítko v něm zatím je – vyměnit za čistič.
