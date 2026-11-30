@@ -53,3 +53,5 @@
 - Agenti a příkazy přepsány na v5 (nový agent vyzkumnik-trhu, příkaz /spusteni-3-dny). Do CLAUDE.md přidána pravidla MBB; dosavadní pravidla zůstala.
 - KONFLIKT: nové pravidlo „hrubá marže ≥ 700 Kč a prodej ≥ 3× nákup“ – rotační čistič (prodej 990, nákup ≤ 545) má max ~445 Kč → podle v5 neprojde. Rozhodne Rampi.
 - Rampi: NOVÝ produkt, platí pravidla v5. Cenové pravidlo sjednoceno: hrubá marže ≥ 700 Kč a prodej ≥ 3× nákup (staré 45 % zrušeno ve všech agentech). Rotační čistič odložen.
+
+- 2026-11-30: Den 1 hotov (produkt/den1-kandidati.md). Vítěz IPL epilátor 2 290 Kč, záloha Shiatsu masážer 1 490 Kč. Poptávka (100+ reklam) a nákupní cena NEOVĚŘENY – blokované weby. Čeká na Rampiho.
