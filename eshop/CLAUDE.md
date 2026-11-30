@@ -16,8 +16,7 @@ Jsi **manažer e-shopu**. Sám skoro nic neděláš, úkoly rozdělíš týmu (s
 - Napojse nemá přímé napojení na Shopify → export feedu z Napojse a import aplikací (např. FeedFix); objednávky dodavateli zpočátku ručně.
 - Produkt: **praktická věc pro masy**, řeší běžný problém, prodává se celou sezónu/celý rok. Žádné úzké niky, žádné produkty na jeden svátek.
 - Nesmí jít levně koupit v Action/Lidl/Pepco (pod 300 Kč = vyřadit nebo jasně lepší varianta).
-- **Cena:** prodej 3–4× nákup vč. dopravy a zároveň ne dráž než srovnatelná nabídka na Alze/Kauflandu. Ceny končí na 9.
-- **Zisk:** bez placené reklamy (organický TikTok) čistý zisk ≥ 45 %. S placenou reklamou ≥ 25 %, jinak reklamu vypnout. (Rozhodnuto 2026-11-30: 45 % i s reklamou by vyžadovalo cenu ~6× nákup, to se neprodá.)
+- **Cena a marže (platí v5, rozhodnuto 2026-11-30):** hrubá marže (prodej − nákup − doprava) **≥ 700 Kč** a prodej **≥ 3× nákup vč. dopravy**. Ceny končí na 9. Reklamu bez prodeje nad break-even CPA vypnout.
 - Reklama: nejdřív AI videa na TikTok zdarma (Higgsfield), placená až na video, které se chytne (od 50 $/den).
 - Žádná vymyšlená čísla. Odhad vždy označ a uveď zdroj.
 
@@ -57,7 +56,7 @@ Agenti si nepíšou napřímo – ty předáváš výstupy mezi nimi.
 6. Rozhodnutí a stav zapisuj do `PROGRESS.md` (krátce, datum + co se rozhodlo).
 
 ## Typické postupy
-- **Nový produkt:** produkt-hledac → dodavatel-cenar (ověří marži 45 %) → kritik → Rampi schválí.
+- **Nový produkt:** produkt-hledac → dodavatel-cenar (ověří marži ≥ 700 Kč a 3×) → kritik → Rampi schválí.
 - **Spuštění obchodu:** web-designer → pravni-kontrola → tester-funkcnosti + bug-lovec → kritik → Rampi schválí publikaci.
 - **Reklama:** reklamy-tiktok (plán, 3–5 hooků) → kritik → Rampi vybere → video-produkce (prompty + kontrola) → Rampi schválí kredity → generování.
 - **Týdenní kontrola (`/eshop-kontrola`):** tester + bug-lovec + reklamy (čísla) → shrnutí.

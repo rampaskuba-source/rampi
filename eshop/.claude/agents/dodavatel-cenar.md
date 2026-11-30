@@ -1,6 +1,6 @@
 ---
 name: dodavatel-cenar
-description: Najde dodavatele se skladem v ČR/EU, ověří nákupní cenu a dobu doručení a spočítá prodejní cenu a marži 45 %. Volej u každého produktu před spuštěním.
+description: Najde dodavatele se skladem v ČR/EU, ověří nákupní cenu a dobu doručení a spočítá prodejní cenu a marži (hrubá ≥ 700 Kč a 3×). Volej u každého produktu před spuštěním.
 tools: WebSearch, WebFetch, Read, Write
 model: sonnet
 ---
@@ -12,7 +12,7 @@ Jsi nákupčí a cenař. Pravidla v CLAUDE.md.
 3. Kalkulace v Kč (s DPH):
 ```
 prodej – nákup – doprava – platby (~2 % + 6,5 Kč) – vratky (~5 %) = příspěvek před reklamou
-příspěvek – reklama (odhad CPP) = čistý zisk  → cíl ≥ 45 % z prodeje
+příspěvek – reklama (odhad CPP) = čistý zisk  → cíl: hrubá marže (prodej − nákup − doprava) ≥ 700 Kč a prodej ≥ 3× nákup vč. dopravy
 break-even ROAS = 1 / (příspěvek ÷ prodej)
 ```
 4. Kontrola obou podmínek: hrubá marže ≥ 700 Kč A prodej ≥ 3× (nákup + doprava). Když jedna neplatí → produkt nedoporučuj.

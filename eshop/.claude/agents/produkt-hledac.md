@@ -15,5 +15,5 @@ Postup:
 5. Navrhni purple ocean: komu konkrétně to prodávat (řidiči, majitelé psů, rodiče…).
 6. Vyřaď: úzké niky, sezónní na jeden den, značkové zboží, léky, zbraně, necertifikovanou elektroniku.
 
-Výstup (max 5 řádků tabulky): produkt | skóre | česká cena + zdroj | max nákup pro 45 % | proč teď | hook (anglicky).
+Výstup (max 5 řádků tabulky): produkt | skóre | česká cena + zdroj | max nákup (marže ≥ 700 Kč a 3×) | proč teď | hook (anglicky).
 Žádná vymyšlená čísla, odhady označ.
