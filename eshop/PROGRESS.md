@@ -11,3 +11,7 @@
 ## 2026-11-30 – rozhodnutí o zisku
 - Cena 3–4× nákup (a ne dráž než Alza/Kaufland). Organicky ≥ 45 % čistého zisku, s placenou reklamou ≥ 25 %.
 - Síť: nové prostředí „rampi“ – napojse.cz funguje; heureka/alza vrací 403 (ochrana proti robotům), dropshipping.cz zatím neodpovídá.
+
+## 2026-11-30 – tým v4 + /instalace
+- Agenti a příkazy přepsány na v4 (tester: Playwright MCP + emil break-ui; web-designer: taste-skill + emil). CLAUDE.md beze změny (v4 = stejné, zůstalo nové pravidlo zisku).
+- Playwright MCP přidán do eshop/.mcp.json (Node 22 OK). Pluginy emil + taste-skill čekají na vložení příkazů Rampim.
