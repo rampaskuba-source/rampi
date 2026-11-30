@@ -30,3 +30,9 @@
 - Výsledek: nic ověřeného, blokovala síť. Hypotézy k ověření: chytré krmítko pro zvířata, bezdrátový obědový box (zatím jen US).
 - EU TikTok Shop žebříčky vede kosmetika a značkové spotřebiče (Ninja, Shark) – to prodávat nemůžeme.
 - Prostředí „rampi“ přepnuto na neomezenou síť.
+
+## 2026-11-30 – kolo 4 + web
+- Kandidát: Wi-Fi krmítko 4 L (1 299 Kč, 2 ks 2 399 Kč); záloha teploměr na maso 2 sondy (899 Kč).
+- Kritik: OPRAVIT – nákup krmítka neověřen, odhad 900–1 300 Kč z EU skladu → marže nevychází. Podmínka: nákup vč. dopravy ≤ 616 Kč, jinak teploměr.
+- Hotovo: právní texty (pravni/), web náhled „Domovík“ (web/index.html, texty.md). Nic nepublikováno.
+- Shopify obchod nezaložen – čeká na Rampiho „ano“.

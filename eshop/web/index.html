@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi-Fi krmítko pro kočky a psy 4 L | Domovík</title>
+<meta name="description" content="Automatické Wi-Fi krmítko 4 L pro kočky a psy. Krmení podle rozvrhu z mobilu. Doručení do 3–7 prac. dnů, vrácení do 14 dní, záruka 2 roky.">
+<style>
+:root{
+  --bg:#f6f7f4; --surface:#fff; --ink:#14201b; --muted:#5b6862; --line:#dfe3dd;
+  --brand:#0f3d2e; --brand-ink:#fff; --accent:#d9822b; --accent-soft:#fbeedd; --ph:#e9ebe7;
+  --svg-body:#0f3d2e; --svg-light:#e4ece7;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1512; --surface:#161f1b; --ink:#eaf0ec; --muted:#9aa8a1; --line:#27342e;
+    --brand:#4ea581; --brand-ink:#08140f; --accent:#e8963f; --accent-soft:#2a2016; --ph:#1d2823;
+    --svg-body:#4ea581; --svg-light:#22302a;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.bar{background:var(--brand);color:var(--brand-ink);font-size:13px;text-align:center;padding:8px 16px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--brand);text-decoration:none}
+.cart{font-size:14px;color:var(--muted)}
+.product>*{min-width:0}
+.opts{min-width:0}
+.product{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:20px 0 8px}
+.gallery{display:grid;gap:8px}
+.main{background:var(--svg-light);border-radius:14px;aspect-ratio:1/1;display:grid;place-items:center;padding:8%}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ph{background:var(--ph);border:1px dashed var(--line);border-radius:10px;aspect-ratio:1/1;display:grid;place-items:center;text-align:center;font-size:12px;color:var(--muted);padding:6px}
+.eyebrow{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:26px;line-height:1.2;margin:4px 0 8px;letter-spacing:-.02em}
+.lead{color:var(--muted);margin:0 0 16px}
+.price{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.price b{font-size:30px;letter-spacing:-.02em}
+.price small{color:var(--muted)}
+.opts{display:grid;gap:10px;margin:0 0 16px;border:0;padding:0}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt label{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:14px;cursor:pointer}
+.opt input:checked+label{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.opt input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.opt .t{font-weight:600}
+.opt .s{font-size:13px;color:var(--muted)}
+.tag{background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.buy{display:block;width:100%;border:0;background:var(--brand);color:var(--brand-ink);font:600 17px system-ui,sans-serif;padding:16px;border-radius:12px;cursor:pointer}
+.buy:hover{filter:brightness(1.1)}
+.buy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;z-index:5}
+.sticky .p{font-weight:700;white-space:nowrap}
+.sticky .buy{padding:13px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0}
+.badge{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:12px;line-height:1.3}
+.badge b{display:block;font-size:14px;color:var(--brand)}
+section{padding:32px 0}
+h2{font-size:22px;letter-spacing:-.02em;margin:0 0 16px}
+.benefits{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.benefits li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px 16px;border-left:4px solid var(--accent)}
+.benefits b{display:block}
+.benefits span{color:var(--muted);font-size:14px}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:12px}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:700}
+.steps b{display:block}
+.steps span{color:var(--muted);font-size:15px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0;padding:0 16px 14px;color:var(--muted)}
+footer{background:var(--brand);color:var(--brand-ink);padding:28px 0 100px;font-size:14px}
+footer a{display:inline-block;margin:0 14px 6px 0}
+footer p{opacity:.85;margin:12px 0 0}
+@media (min-width:860px){
+  body{padding-bottom:0}
+  .sticky{display:none}
+  .product{grid-template-columns:1.1fr 1fr;gap:48px;padding-top:36px}
+  h1{font-size:34px}
+  .benefits{grid-template-columns:repeat(3,1fr)}
+  footer{padding-bottom:28px}
+}
+</style>
+</head>
+<body>
+<div class="bar">Doručení do 3–7 pracovních dnů · Doprava zdarma [OVĚŘIT]</div>
+<header class="top"><div class="wrap"><a class="logo" href="#">Domovík</a><span class="cart">Košík (0)</span></div></header>
+
+<main class="wrap">
+<div class="product">
+  <div class="gallery">
+    <div class="main" role="img" aria-label="Ilustrace automatického krmítka s průhledným zásobníkem a miskou">
+      <svg viewBox="0 0 240 280" width="100%" height="100%" aria-hidden="true">
+        <ellipse cx="120" cy="266" rx="86" ry="8" fill="var(--ink)" opacity=".12"/>
+        <path d="M70 36h100l14 120H56z" fill="var(--surface)" stroke="var(--svg-body)" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M64 100h112l8 56H56z" fill="var(--accent)" opacity=".55"/>
+        <rect x="78" y="22" width="84" height="16" rx="8" fill="var(--svg-body)"/>
+        <rect x="46" y="154" width="148" height="76" rx="22" fill="var(--svg-body)"/>
+        <circle cx="120" cy="190" r="12" fill="var(--svg-light)"/>
+        <circle cx="120" cy="190" r="4" fill="var(--accent)"/>
+        <path d="M62 230h116l10 20c0 4-3 8-8 8H60c-5 0-8-4-8-8z" fill="var(--svg-body)" opacity=".85"/>
+        <path d="M84 238h72c0 10-8 16-36 16s-36-6-36-16z" fill="var(--surface)" stroke="var(--svg-body)" stroke-width="2"/>
+        <g fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"><path d="M104 176a22 22 0 0 1 32 0"/><path d="M96 168a34 34 0 0 1 48 0"/></g>
+      </svg>
+    </div>
+    <div class="thumbs">
+      <div class="ph">foto od dodavatele</div><div class="ph">foto od dodavatele</div><div class="ph">foto od dodavatele</div>
+    </div>
+  </div>
+
+  <div class="info">
+    <div class="eyebrow">Pro kočky a psy</div>
+    <h1>Wi-Fi automatické krmítko 4 L pro kočky a psy</h1>
+    <p class="lead">Nastavte krmení v mobilu a krmítko vydá porci samo, i když jste v práci nebo pryč.</p>
+    <div class="price"><b id="price">1 299 Kč</b><small>vč. DPH</small></div>
+    <form onsubmit="return false">
+      <fieldset class="opts">
+        <div class="opt"><input type="radio" name="q" id="q1" checked data-p="1 299 Kč"><label for="q1"><span><span class="t">1 ks</span><br><span class="s">1 299 Kč</span></span></label></div>
+        <div class="opt"><input type="radio" name="q" id="q2" data-p="2 399 Kč"><label for="q2"><span><span class="t">2 ks</span><br><span class="s">2 399 Kč · 1 200 Kč za kus</span></span><span class="tag">Ušetříte 199 Kč</span></label></div>
+      </fieldset>
+      <button class="buy" type="submit">Koupit</button>
+    </form>
+    <div class="badges">
+      <div class="badge"><b>3–7 dnů</b>doručení</div>
+      <div class="badge"><b>14 dní</b>na vrácení</div>
+      <div class="badge"><b>2 roky</b>záruka</div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <h2>Co krmítko umí</h2>
+  <ul class="benefits">
+    <li><b>Krmení podle rozvrhu</b><span>Časy nastavíte v aplikaci v mobilu.</span></li>
+    <li><b>Hlídané porce</b><span>Nastavíte dávku. [OVĚŘIT U DODAVATELE]</span></li>
+    <li><b>Zásobník 4 L</b><span>Na suché granule, na delší nepřítomnost. [OVĚŘIT U DODAVATELE]</span></li>
+    <li><b>Záloha při výpadku proudu</b><span>Adaptér + baterie jako záloha. [OVĚŘIT U DODAVATELE]</span></li>
+    <li><b>Přivolání hlasem</b><span>Nahrajete krátkou hlasovou zprávu. [OVĚŘIT U DODAVATELE]</span></li>
+  </ul>
+  <p class="note">Bez kamery. Jen pro suché krmivo.</p>
+</section>
+
+<section>
+  <h2>Jak to funguje</h2>
+  <ol class="steps">
+    <li><div><b>Zapojte a naplňte</b><span>Nasypte suché granule do zásobníku a zapojte krmítko.</span></div></li>
+    <li><div><b>Připojte k Wi-Fi</b><span>Spárujte krmítko s aplikací v mobilu (síť 2,4 GHz).</span></div></li>
+    <li><div><b>Nastavte rozvrh</b><span>Zvolte časy a porce. Krmítko se postará zbytek.</span></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Časté otázky</h2>
+  <details><summary>Jak dlouho trvá doručení?</summary><p>Obvykle 3–7 pracovních dnů ze skladu v EU. Po odeslání dostanete e-mail s číslem zásilky.</p></details>
+  <details><summary>Mohu zboží vrátit?</summary><p>Ano, do 14 dní od převzetí bez udání důvodu.</p></details>
+  <details><summary>Jaká je záruka?</summary><p>Záruka je 2 roky od převzetí.</p></details>
+  <details><summary>Funguje krmítko s Wi-Fi 5 GHz?</summary><p>Ne, počítejte se sítí 2,4 GHz, jak je u chytrých krmítek běžné. [OVĚŘIT U DODAVATELE]</p></details>
+  <details><summary>Co se stane při výpadku proudu nebo Wi-Fi?</summary><p>Krmítko má mít záložní napájení bateriemi. [OVĚŘIT U DODAVATELE: typ, výdrž, uložení rozvrhu]</p></details>
+  <details><summary>Jaké granule se hodí?</summary><p>Jen suché granule. Maximální velikost: [OVĚŘIT U DODAVATELE].</p></details>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#">Obchodní podmínky</a><a href="#">Reklamace a vrácení</a><a href="#">Ochrana osobních údajů (GDPR)</a><a href="#">Kontakt</a>
+    <p>Provozovatel: [jméno / firma], IČO [IČO], [adresa], [e-mail]<br>© 2026 Domovík</p>
+  </div>
+</footer>
+
+<div class="sticky"><span class="p" id="sp">1 299 Kč</span><button class="buy" type="button">Koupit</button></div>
+<script>
+document.querySelectorAll('input[name=q]').forEach(function(i){i.addEventListener('change',function(){
+  document.getElementById('price').textContent=i.dataset.p;document.getElementById('sp').textContent=i.dataset.p;});});
+</script>
+</body>
+</html>
