@@ -1,0 +1,17 @@
+# Kontrolní seznam před spuštěním (Shopify) – právní minimum
+
+> **Upozornění:** Seznam i všechny texty ve složce `pravni/` jsou návrh od AI, nejde o právní poradenství. Před spuštěním je musí zkontrolovat právník (a daňovou část účetní).
+> Stav ke dni 2026-11-30.
+
+1. **Údaje prodejce** doplnit do všech textů místo [JMÉNO], [IČO], [ADRESA], [E-MAIL], [TELEFON], [WEB.CZ], [DATUM] (dohledat „[" v souborech). Do patičky: jméno, IČO, adresa, e-mail, telefon, údaj o zápisu v živnostenském rejstříku, DIČ (je-li).
+2. **Právní stránky** vložit do *Settings → Policies* (Refund policy = odstoupení + reklamace, Privacy policy, Terms of service = obchodní podmínky, Shipping policy = doprava a platba). Odkazy přidat do patičky a menu (Navigation).
+3. **Odkaz na obchodní podmínky a formulář pro odstoupení** u pokladny: *Checkout → souhlas s OP* (checkbox/text „Objednávám s povinností platby a souhlasím s OP"); tlačítko dokončení musí znít „Objednat s povinností platby" (aplikace/úprava textu v Checkout language nebo překladech).
+4. **Cookie lišta:** *Settings → Customer privacy* (Shopify Customer Privacy) zapnout banner, region CZ/SK = souhlas předem (opt-in); analytika a marketing (TikTok pixel) se nesmí spustit před souhlasem. Otestovat v anonymním okně. Doplnit odkaz „Nastavení cookies" do patičky.
+5. **TikTok pixel / Meta apod.** nainstalovat jen přes Shopify kanál respektující Customer Privacy; ověřit, že bez souhlasu nic neposílá.
+6. **Doba a cena doručení** viditelně na produktu a v košíku (3–7 pracovních dnů); ceny dopravy v *Settings → Shipping and delivery* shodné s `doprava-a-platba.md`. Země: CZ a SK.
+7. **Platby:** aktivovat Shopify Payments (ověření identity, IČO, bankovní účet) a případně dobírku (*manual payment method – Cash on Delivery*, poplatek). Rampi musí aktivaci udělat sám (nezakládat účty bez jeho „ano").
+8. **Mimosoudní řešení sporů (ČOI, příp. SOI):** údaje jsou v OP; ověřit aktuální kontakty. Odkaz na zrušenou ODR platformu (zrušena 20. 7. 2025) už nepotřebujete.
+9. **Online tlačítko/funkce pro odstoupení:** směrnice EU 2023/2673 měla být uplatněna od 19. 6. 2026; české zdroje se rozcházejí v tom, zda a od kdy (zmiňuje se i leden 2027). **Doporučení:** ověřit s právníkem; do té doby mít na webu formulář + e-mailovou adresu a v poučení jasný odkaz. Online tlačítko případně přidat aplikací/stránkou.
+10. **Ceny a slevy:** přeškrtnutá cena jen s „nejnižší cenou za 30 dní" (§ 12a ZOS); žádné vymyšlené recenze ani falešné odpočty/zásoby („zbývají 2 kusy" jen pravdivě). Fotky a značky jen s oprávněním dodavatele.
+11. **DPH – neplátce / plátce:** neplátce = obrat nad 2 000 000 Kč za 12 měsíců → plátcem od 1. 1. dalšího roku; po 2 536 500 Kč (100 000 EUR) ihned (hodnoty z businessinfo.cz, ověřit). V OP vybrat správnou variantu („nejsem plátce DPH" / „ceny vč. DPH"). **Pozor – dropshipping s dodavatelem v PL/DE:** daňový režim dodání na CZ/SK, případná registrace a faktury od dodavatele je třeba řešit s účetní před prvním prodejem.
+12. **OSS (prodej na SK):** pro přeshraniční prodej koncovým zákazníkům v EU platí společný limit **10 000 EUR ročně** (součet prodejů do všech států EU mimo ČR); do něj se účtuje DPH ČR, po překročení DPH země spotřeby (SK) a možnost zaregistrovat OSS přes Moje daně. Sledovat obrat do SK průběžně; nastavit v Shopify daně pro SK (*Settings → Taxes and duties*) až po poradě s účetní. Také zkontrolovat živnostenské oprávnění (volná živnost „zprostředkování obchodu a služeb" / „velkoobchod a maloobchod" dle zaměření) a oznámení finančnímu úřadu.
