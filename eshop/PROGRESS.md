@@ -57,3 +57,4 @@
 - 2026-11-30: Den 1 hotov (produkt/den1-kandidati.md). Vítěz IPL epilátor 2 290 Kč, záloha Shiatsu masážer 1 490 Kč. Poptávka (100+ reklam) a nákupní cena NEOVĚŘENY – blokované weby. Čeká na Rampiho.
 - 2026-11-30: Rampi: e-shop pro celou EU, vše anglicky, ceny v EUR. Právní texty a texty webu budou EN. Pozor: DPH přes OSS při prodeji do EU.
 - 2026-11-30: Rampi schválil IPL epilátor (EU, EN, EUR). Spuštěn vyzkumnik-trhu (research/).
+- 2026-11-30: Research IPL hotov (research/ipl-epilator/, 4 docs). Web unisex, test 2 sady ženy + 1 muži. Zákaz slov permanent/painless. Citace z výtahů vyhledávače – ověřit. Den 1 hotov.
