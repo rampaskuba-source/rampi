@@ -15,3 +15,12 @@
 ## 2026-11-30 – tým v4 + /instalace
 - Agenti a příkazy přepsány na v4 (tester: Playwright MCP + emil break-ui; web-designer: taste-skill + emil). CLAUDE.md beze změny (v4 = stejné, zůstalo nové pravidlo zisku).
 - Playwright MCP přidán do eshop/.mcp.json (Node 22 OK). Pluginy emil + taste-skill čekají na vložení příkazů Rampim.
+
+## 2026-11-30 – dodavatelé
+- Rampi: dodavatel může být odkudkoli, hlavně rychlé dodání. Pravidlo: sklad v EU, doručení ideálně ≤5, max 7 prac. dnů.
+
+## 2026-11-30 – kolo 2 produktů
+- Vyřazeno: jump starter (Lidl 999 Kč, Action), autokamera (nákup ~1 520 Kč u Lemona → nesplní zisk), fontána a masážní pistole (Action PL), robot na okna (mimo cenový segment).
+- Značkové zboží z EU velkoobchodu (Baseus, Azdome) má nákup ~60 EUR → marže nevychází. Hledat neznačkové zboží z CJ/Syncee EU skladů.
+- Nákupní ceny u Syncee/Spocket/Napojse/CJ jsou po přihlášení → potřeba účet (rozhodne Rampi).
+- Do prostředí přidány hosty CJ, Syncee, Lemona, Spocket.
