@@ -58,3 +58,4 @@
 - 2026-11-30: Rampi: e-shop pro celou EU, vše anglicky, ceny v EUR. Právní texty a texty webu budou EN. Pozor: DPH přes OSS při prodeji do EU.
 - 2026-11-30: Rampi schválil IPL epilátor (EU, EN, EUR). Spuštěn vyzkumnik-trhu (research/).
 - 2026-11-30: Research IPL hotov (research/ipl-epilator/, 4 docs). Web unisex, test 2 sady ženy + 1 muži. Zákaz slov permanent/painless. Citace z výtahů vyhledávače – ověřit. Den 1 hotov.
+- 2026-11-30: Dodavatel IPL (produkt/ipl-dodavatel.md): nic neověřeno. Doporučen CJdropshipping sklad DE/PL (cena za loginem). Cena 99 €, 2 ks 179 €, strop nákupu 33 €. Syncee/InnovaGoods neprojde (63 €, BigBuy). Připojený Shopify obchod má jiné projekty – čeká se, zda nový obchod Lumora.
