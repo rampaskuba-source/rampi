@@ -7,3 +7,7 @@
 - Zjištění: pravidlo „prodej 3–4× nákup“ při 30 % reklamě dává jen ~37 %; pro 45 % je potřeba ~6×.
 - Blokováno: napojse.cz, dropshipping.cz, alza.cz, heureka.cz nejsou v síti povolené → nákupní ceny neověřeny.
 - Další krok: povolit weby dodavatelů / Rampi dodá nákupní ceny; hledat dražší segment (prodej 900–1500 Kč).
+
+## 2026-11-30 – rozhodnutí o zisku
+- Cena 3–4× nákup (a ne dráž než Alza/Kaufland). Organicky ≥ 45 % čistého zisku, s placenou reklamou ≥ 25 %.
+- Síť: nové prostředí „rampi“ – napojse.cz funguje; heureka/alza vrací 403 (ochrana proti robotům), dropshipping.cz zatím neodpovídá.
