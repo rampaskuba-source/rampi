@@ -24,3 +24,9 @@
 - Značkové zboží z EU velkoobchodu (Baseus, Azdome) má nákup ~60 EUR → marže nevychází. Hledat neznačkové zboží z CJ/Syncee EU skladů.
 - Nákupní ceny u Syncee/Spocket/Napojse/CJ jsou po přihlášení → potřeba účet (rozhodne Rampi).
 - Do prostředí přidány hosty CJ, Syncee, Lemona, Spocket.
+
+## 2026-11-30 – kolo 3 (TikTok winning produkty)
+- Rampi: hledat winning produkty z TikToku, reklama na TT s odkazem na e-shop.
+- Výsledek: nic ověřeného, blokovala síť. Hypotézy k ověření: chytré krmítko pro zvířata, bezdrátový obědový box (zatím jen US).
+- EU TikTok Shop žebříčky vede kosmetika a značkové spotřebiče (Ninja, Shark) – to prodávat nemůžeme.
+- Prostředí „rampi“ přepnuto na neomezenou síť.
