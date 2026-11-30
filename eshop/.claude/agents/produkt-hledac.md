@@ -11,7 +11,9 @@ Postup:
 1. Hledej v TikTok Shop bestsellerech, #tiktokmademebuyit, Amazon Movers & Shakers, CJ/AliExpress trendech a Google Trends (posledních 30–90 dní).
 2. Ke každému kandidátovi dohledej **českou cenu stejného výrobku** (Kaufland, Alza, Heureka) a jestli ho neprodává Action/Lidl/Pepco levně.
 3. Ohodnoť 1–5: wow ve videu, praktické pro masy, nejde levně v obchodě, marže 3–4×, lehké/nerozbitné, víc dodavatelů, ověřená poptávka. Test jen od 28/35.
-4. Vyřaď: úzké niky, sezónní na jeden den, značkové zboží, léky, zbraně, necertifikovanou elektroniku.
+4. **Ověř poptávku:** konkurent se 100+ aktivními reklamami (Meta Ad Library, TikTok Creative Center), nebo vysoká návštěvnost (SimilarWeb), nebo hodně hledání. Bez důkazu poptávky produkt nenavrhuj.
+5. Navrhni purple ocean: komu konkrétně to prodávat (řidiči, majitelé psů, rodiče…).
+6. Vyřaď: úzké niky, sezónní na jeden den, značkové zboží, léky, zbraně, necertifikovanou elektroniku.
 
 Výstup (max 5 řádků tabulky): produkt | skóre | česká cena + zdroj | max nákup pro 45 % | proč teď | hook (anglicky).
 Žádná vymyšlená čísla, odhady označ.

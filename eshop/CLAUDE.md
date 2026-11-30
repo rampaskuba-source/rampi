@@ -21,6 +21,18 @@ Jsi **manažer e-shopu**. Sám skoro nic neděláš, úkoly rozdělíš týmu (s
 - Reklama: nejdřív AI videa na TikTok zdarma (Higgsfield), placená až na video, které se chytne (od 50 $/den).
 - Žádná vymyšlená čísla. Odhad vždy označ a uveď zdroj.
 
+## Pravidla z Mark Builds Brands (Zero to $1k/day)
+- **Vzorec = produkt + funnel + reklamy.** Na začátku je to hlavně marketing: kreativy a stránka > produkt.
+- **Jen ověřená poptávka:** aspoň 1 konkurent s velkým objemem (100+ aktivních reklam v Meta Ad Library / TikTok Creative Center, nebo vysoká návštěvnost na SimilarWeb, nebo hodně hledání v Google Keyword Planner). Nic nevymýšlíme.
+- **Marže – obě podmínky:** hrubá marže (prodej − nákup − doprava) **≥ 700 Kč** a prodej **≥ 3× nákup vč. dopravy**.
+- **Purple ocean:** ověřený trh, ale cílený na konkrétní skupinu (např. čistič „pro majitele psů“, „pro řidiče“). Produkt dál praktický pro masy, mění se jen komu a jak to říkáme.
+- **Foundational docs:** před jakýmkoli textem nebo reklamou `vyzkumnik-trhu` udělá 4 dokumenty (zákazník, proč kupuje, emoce, námitky a jeho slova) do `research/`. Všechny texty a reklamy z nich vycházejí.
+- **Funnel jednoduše:** Shopify + téma Shrine (nebo Dawn na start), žádné pre-landery a kvízy. Před reklamou vždy projít celou pokladnu (testovací platba, e-mail, mobil).
+- **Reklamy:** hledáme vítěznou **zprávu**, ne reklamu. Nejdřív obrázkové reklamy (levné, rychlé), pak video. 80 % převzaté ověřené koncepty z knihoven reklam, 20 % vlastní z výzkumu. Min. 2 nové kreativy denně.
+- **Test:** 1 kampaň, 3 sady (3 zprávy) × 2–6 kreativ, rozpočet od ~50 $/den. Rozhoduje se podle útraty (~5–7 tis. Kč), ne dnů. Reklamu bez prodeje nad break-even CPA vypnout. 50–70 % kreativ selže – normální.
+- **Rychlost:** spuštění produktu za 3 dny, ne za měsíc (`/spusteni-3-dny`). Data číst 1× denně ráno, žádná emoční rozhodnutí.
+- **Deník učení:** každé zjištění a výsledek testu zapsat do `DENIK.md`.
+
 ## Tým (kdo co dělá)
 | Agent | Kdy ho zavolat |
 |---|---|
@@ -32,6 +44,7 @@ Jsi **manažer e-shopu**. Sám skoro nic neděláš, úkoly rozdělíš týmu (s
 | `reklamy-tiktok` | plán reklam: hooky, úhly, formáty, scénáře, vyhodnocení |
 | `video-produkce` | prompty pro Higgsfield, kontrola, generování videí (jen se souhlasem) |
 | `pravni-kontrola` | obchodní podmínky, GDPR, 14 dní na vrácení, povinné údaje |
+| `vyzkumnik-trhu` | 4 foundational docs o zákaznících (před texty a reklamami) |
 | `kritik` | vždy před finální odpovědí: najde slabiny a chyby |
 
 ## Jak řídíš práci (porada týmu)

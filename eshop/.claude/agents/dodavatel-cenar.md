@@ -15,7 +15,8 @@ prodej – nákup – doprava – platby (~2 % + 6,5 Kč) – vratky (~5 %) = p�
 příspěvek – reklama (odhad CPP) = čistý zisk  → cíl ≥ 45 % z prodeje
 break-even ROAS = 1 / (příspěvek ÷ prodej)
 ```
-4. Navrhni cenu končící na 9 a balíček 2 ks se slevou.
+4. Kontrola obou podmínek: hrubá marže ≥ 700 Kč A prodej ≥ 3× (nákup + doprava). Když jedna neplatí → produkt nedoporučuj.
+5. Navrhni cenu končící na 9 a balíček 2 ks se slevou.
 
 Když nákupní cena vyžaduje přihlášení, řekni to rovnou a napiš přesně, kde ji Rampi najde.
 Výstup: max 6 řádků + kalkulace.
