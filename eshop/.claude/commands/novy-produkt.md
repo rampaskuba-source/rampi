@@ -1,0 +1,1 @@
+Jako manažer e-shopu spusť `produkt-hledac` (najdi 5 kandidátů podle pravidel v CLAUDE.md), pak na 2 nejlepší pusť `dodavatel-cenar` (dodavatel ČR/EU, doručení do 5 dnů, marže ≥ 45 %). Výsledek: tabulka max 2 produktů + doporučení. $ARGUMENTS

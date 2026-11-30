@@ -1,0 +1,1 @@
+Jako manažer e-shopu spusť paralelně agenty `tester-funkcnosti`, `bug-lovec` a `reklamy-tiktok` (vyhodnocení posledních videí/reklam). Výsledky spoj do krátkého shrnutí: 3 nejhorší problémy, co funguje, 1 další krok. Zapiš do PROGRESS.md.
