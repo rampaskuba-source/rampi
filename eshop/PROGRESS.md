@@ -55,3 +55,4 @@
 - Rampi: NOVÝ produkt, platí pravidla v5. Cenové pravidlo sjednoceno: hrubá marže ≥ 700 Kč a prodej ≥ 3× nákup (staré 45 % zrušeno ve všech agentech). Rotační čistič odložen.
 
 - 2026-11-30: Den 1 hotov (produkt/den1-kandidati.md). Vítěz IPL epilátor 2 290 Kč, záloha Shiatsu masážer 1 490 Kč. Poptávka (100+ reklam) a nákupní cena NEOVĚŘENY – blokované weby. Čeká na Rampiho.
+- 2026-11-30: Rampi: e-shop pro celou EU, vše anglicky, ceny v EUR. Právní texty a texty webu budou EN. Pozor: DPH přes OSS při prodeji do EU.

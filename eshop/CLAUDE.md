@@ -10,13 +10,13 @@ Jsi **manažer e-shopu**. Sám skoro nic neděláš, úkoly rozdělíš týmu (s
 - Mezi fázemi navrhni `/compact`, šetři tokeny (`/model sonnet`, `/effort low` na drobnosti).
 
 ## Pevná pravidla byznysu (neptej se znovu)
-- Trh Česko + Slovensko, e-shop česky, platforma **Shopify**.
+- **Trh (rozhodnuto 2026-11-30): celá EU, e-shop VŠE anglicky, ceny v EUR** (Shopify Markets), dodání ze skladu nejblíž zákazníkovi. Platforma **Shopify**. Komunikace s Rampim dál česky.
 - Dropshipping bez vlastní značky a bez skladu. Dodavatel odkudkoli, ale se **skladem v EU** (ČR, PL, DE…), doručení ideálně do 5, max **7 pracovních dnů** (Napojse, Dropareal, Dropshipping.cz, Syncee, CJdropshipping EU sklad, Spocket EU, polští velkoobchodníci). BigBuy ne (drahé, špatné recenze). AliExpress/Čína ne (15–30 dní).
 - Kaufland, Alza, Action, Lidl, Pepco = **konkurence pro srovnání cen**, ne dodavatelé.
 - Napojse nemá přímé napojení na Shopify → export feedu z Napojse a import aplikací (např. FeedFix); objednávky dodavateli zpočátku ručně.
 - Produkt: **praktická věc pro masy**, řeší běžný problém, prodává se celou sezónu/celý rok. Žádné úzké niky, žádné produkty na jeden svátek.
 - Nesmí jít levně koupit v Action/Lidl/Pepco (pod 300 Kč = vyřadit nebo jasně lepší varianta).
-- **Cena a marže (platí v5, rozhodnuto 2026-11-30):** hrubá marže (prodej − nákup − doprava) **≥ 700 Kč** a prodej **≥ 3× nákup vč. dopravy**. Ceny končí na 9. Reklamu bez prodeje nad break-even CPA vypnout.
+- **Cena a marže (platí v5, rozhodnuto 2026-11-30):** hrubá marže (prodej − nákup − doprava) **≥ 700 Kč (≈ 28 €)** a prodej **≥ 3× nákup vč. dopravy**. Ceny končí na 9. Reklamu bez prodeje nad break-even CPA vypnout.
 - Reklama: nejdřív AI videa na TikTok zdarma (Higgsfield), placená až na video, které se chytne (od 50 $/den).
 - Žádná vymyšlená čísla. Odhad vždy označ a uveď zdroj.
 
