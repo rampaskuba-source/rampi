@@ -43,3 +43,8 @@
 - Krmítko zrušeno (nebylo v plánu). Web v2 se přestavuje na čistič.
 - Pozor: Action má základní 3v1 čistič za 189,90 Kč → web musí ukázat jasně lepší variantu (aku, teleskop, víc hlavic).
 - Shopify náhledový obchod Domovík založen; krmítko v něm zatím je – vyměnit za čistič.
+
+## 2026-11-30 – web v3 + kritik
+- Web v3 (3D čistič, animace, přechody barev) hotový. Kritik: OPRAVIT → opraveno: žádné „skladem v ČR“ (do ověření „do 7 dnů“), bez vodotěsnosti, bez dobírky, balíček 2 ks 1 799 Kč bez přeškrtnuté ceny.
+- Zbývá: skutečné fotky/video produktu od dodavatele, parametry z datasheetu, údaje provozovatele.
+- Připravena Shopify sekce web/shopify/domovik-landing.liquid (košík přes /cart/add.js). Nahrání čeká na znovupřihlášení Shopify konektoru.

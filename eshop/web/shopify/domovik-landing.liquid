@@ -1,0 +1,522 @@
+{% comment %} Domovík – landing produktu (3D čistič). Produkt: section setting. {% endcomment %}
+{% assign product = section.settings.product | default: all_products['rotacni-cistic'] %}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f1; --ink:#0e2a2d; --muted:#4d6466; --line:rgba(14,42,45,.12);
+  --card:#ffffffcc; --accent:#ffc93c; --accent-ink:#1d1600; --deep:#0e2a2d;
+  --r:22px; --ease:cubic-bezier(.22,1,.36,1); --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --wrap:min(1180px, calc(100% - 32px));
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+main,.hero,.stage{overflow-x:clip}
+.dmv{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  transition:background-color .9s var(--ease-in-out),color .9s var(--ease-in-out);line-height:1.55;overflow-x:hidden}
+.dmv.dark{--ink:#eaf4f2;--muted:#a9c2bf;--line:rgba(234,244,242,.14);--card:#ffffff10}
+a{color:inherit}
+img,svg,canvas{display:block}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.wrap{width:var(--wrap);margin-inline:auto}
+
+/* top bar + nav */
+.bar{background:var(--deep);color:#eaf4f2;font-size:13px;font-weight:600;text-align:center;padding:9px 16px;letter-spacing:.01em}
+.bar b{color:var(--accent)}
+nav{position:sticky;top:0;z-index:30;backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line);transition:background-color .9s var(--ease-in-out)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+.logo i{width:28px;height:28px;border-radius:9px;background:var(--accent);display:grid;place-items:center;font-style:normal;font-size:15px;color:var(--accent-ink)}
+.nav-links{display:flex;gap:28px;font-weight:600;font-size:15px}
+.nav-links a{text-decoration:none;position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.cart{font-weight:700;font-size:15px;text-decoration:none;display:flex;align-items:center;gap:8px;min-height:44px}
+.cart span{background:var(--ink);color:var(--bg);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;transition:transform .3s var(--ease)}
+.cart span.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.35)}}
+
+/* buttons */
+.btn{--h:56px;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--h);padding:0 28px;border-radius:99px;border:0;cursor:pointer;
+  font:700 16px/1 Manrope,sans-serif;text-decoration:none;background:var(--accent);color:var(--accent-ink);
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .25s;box-shadow:0 1px 0 rgba(0,0,0,.08),0 10px 24px -12px rgba(160,110,0,.55)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 30px -14px rgba(160,110,0,.6)}
+.btn:active{transform:translateY(0) scale(.97);transition-duration:.08s}
+.btn .arr{transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+:focus-visible{outline:3px solid #2f7cf6;outline-offset:3px;border-radius:10px}
+
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 101px);display:grid;align-items:center;padding:40px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#22b07d;box-shadow:0 0 0 4px rgba(34,176,125,.18)}
+h1{font-size:clamp(46px,7.2vw,104px);line-height:.95;letter-spacing:-.035em;margin:18px 0 20px;font-weight:800}
+h1 .serif{font-style:italic;font-weight:400;letter-spacing:-.02em}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:30ch}
+.buy-row{display:flex;align-items:center;gap:18px;margin-top:30px;flex-wrap:wrap}
+.price{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.price small{display:block;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+.trust{display:flex;gap:22px;margin-top:34px;flex-wrap:wrap;font-size:14px;font-weight:600;color:var(--muted)}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust svg{width:18px;height:18px}
+.stage{position:relative;height:min(78svh,720px)}
+#hero3d{position:absolute;inset:-6% -10% -2% -10%;width:120%;height:108%}
+.stage .halo{position:absolute;inset:12% 6% 8%;border-radius:50%;background:radial-gradient(closest-side,#ffffffcc,transparent 70%);filter:blur(10px)}
+
+[data-enter]>*{opacity:0;transform:translateY(22px);animation:enter .9s var(--ease) forwards}
+[data-enter]>*:nth-child(2){animation-delay:.08s}[data-enter]>*:nth-child(3){animation-delay:.16s}
+[data-enter]>*:nth-child(4){animation-delay:.24s}[data-enter]>*:nth-child(5){animation-delay:.32s}
+@keyframes enter{to{opacity:1;transform:none}}
+.stage{opacity:0;transform:scale(.94);animation:stagein 1.3s .15s var(--ease) forwards}
+@keyframes stagein{to{opacity:1;transform:none}}
+
+/* marquee */
+.ticker{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;font-weight:700;font-size:clamp(18px,2.2vw,26px);letter-spacing:-.01em}
+.ticker .row{display:inline-flex;gap:48px;animation:tick 32s linear infinite;padding-left:48px}
+.ticker .row span{display:inline-flex;align-items:center;gap:48px}
+.ticker .row span::after{content:"✦";color:var(--accent);font-size:.8em}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* story with sticky 3d */
+.story{position:relative}
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.sticky{position:sticky;top:64px;height:calc(100svh - 64px);display:grid;place-items:center}
+#story3d{width:100%;height:100%}
+.step-num{position:absolute;left:0;bottom:28px;font-weight:800;font-size:13px;letter-spacing:.1em;color:var(--muted)}
+.step-num b{color:var(--ink);font-size:44px;letter-spacing:-.03em;display:block;line-height:1}
+.progress{position:absolute;left:0;right:0;bottom:12px;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s linear}
+.steps{padding:12vh 0 18vh}
+.step{min-height:82svh;display:flex;flex-direction:column;justify-content:center;max-width:460px}
+.step .k{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.step h2{font-size:clamp(36px,4.6vw,64px);line-height:1;letter-spacing:-.03em;margin:14px 0 18px;font-weight:800}
+.step h2 .serif{font-style:italic}
+.step p{font-size:18px;color:var(--muted);max-width:38ch}
+.step .t{opacity:.25;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.step.on .t{opacity:1;transform:none}
+
+/* compare */
+section.block{padding:120px 0}
+.h2{font-size:clamp(36px,5vw,72px);line-height:1;letter-spacing:-.03em;font-weight:800;max-width:16ch}
+.h2 .serif{font-style:italic}
+.sub{color:var(--muted);font-size:18px;margin-top:16px;max-width:52ch}
+.compare{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.col{border-radius:var(--r);padding:30px;border:1px solid var(--line);background:var(--card)}
+.col h3{font-size:20px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center}
+.col.us{background:var(--deep);color:#eaf4f2;border-color:transparent;position:relative;overflow:hidden}
+.col.us::after{content:"";position:absolute;width:280px;height:280px;right:-90px;top:-90px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,201,60,.45),transparent);filter:blur(6px)}
+.col ul{list-style:none;padding:0;display:grid;gap:14px}
+.col li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.col li svg{flex:none;width:22px;height:22px;margin-top:1px}
+.tag{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:var(--accent);color:var(--accent-ink)}
+
+/* use cases */
+.uses{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.use{border-radius:var(--r);padding:24px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:var(--card);border:1px solid var(--line);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.use:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(14,42,45,.45)}
+.use svg{width:56px;height:56px}
+.use h3{font-size:20px;letter-spacing:-.01em}
+.use p{color:var(--muted);font-size:15px;margin-top:6px}
+
+/* buy */
+.buy{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.buy-card{border-radius:28px;padding:34px;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(14,42,45,.5)}
+.packs{display:grid;gap:12px;margin:22px 0}
+.pack{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-radius:16px;border:1.5px solid var(--line);cursor:pointer;
+  transition:border-color .25s,background-color .25s,transform .2s var(--ease);min-height:64px}
+.pack:hover{transform:translateY(-1px)}
+.pack:has(input:checked){border-color:var(--ink);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.pack input{appearance:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;transition:border-color .2s}
+.pack input:checked{border-color:var(--ink)}
+.pack input:checked::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink);animation:pop .3s var(--ease)}
+@keyframes pop{from{transform:scale(0)}}
+.pack .l{display:flex;gap:14px;align-items:center;font-weight:700}
+.pack .l small{display:block;font-weight:600;color:var(--muted);font-size:13px}
+.pack .p{font-weight:800;font-size:20px;text-align:right}
+.pack .p s{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.save{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--deep);color:#fff;padding:4px 8px;border-radius:99px;margin-left:6px}
+.buy-card .btn{width:100%;--h:60px;font-size:17px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;font-size:13px;font-weight:600;color:var(--muted);text-align:center}
+.mini div{padding:12px 6px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+#buy3d{width:100%;height:min(70svh,620px)}
+
+/* faq */
+.faq{margin-top:48px;display:grid;gap:10px;max-width:820px}
+details{border-radius:18px;border:1px solid var(--line);background:var(--card);overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:22px 24px;font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .pm{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex:none;transition:transform .35s var(--ease),background-color .25s}
+details[open] summary .pm{transform:rotate(45deg);background:var(--accent);border-color:var(--accent)}
+details .a{padding:0 24px 22px;color:var(--muted);max-width:62ch}
+
+/* close + footer */
+.close{text-align:center;padding:140px 0}
+.close .h2{margin-inline:auto;max-width:14ch;font-size:clamp(44px,7vw,110px)}
+.close .btn{margin-top:36px}
+footer{background:var(--deep);color:#cfe0dd;padding:64px 0 120px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;font-size:14px;margin-bottom:12px}
+footer a{display:block;text-decoration:none;padding:6px 0;opacity:.85}
+footer a:hover{opacity:1;text-decoration:underline}
+footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:20px;margin-top:8px;opacity:.7}
+
+/* mobile sticky buy */
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;border-radius:99px;
+  background:var(--deep);color:#fff;box-shadow:0 20px 40px -12px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .5s var(--ease)}
+.mbar.show{transform:none}
+.mbar b{font-size:18px}
+.mbar small{display:block;font-size:12px;opacity:.7;font-weight:600}
+.mbar .btn{--h:48px;padding:0 22px}
+
+.toast{position:fixed;left:50%;top:84px;z-index:50;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:var(--deep);color:#fff;padding:14px 20px;border-radius:14px;font-weight:700;
+  transition:opacity .35s var(--ease),transform .35s var(--ease);box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .nav-links{display:none}
+  .hero{min-height:auto;padding:20px 0 40px}
+  .hero .wrap{grid-template-columns:1fr}
+  .stage{height:40svh;order:-1;margin-top:-8px}
+  h1{margin:10px 0 12px}.buy-row{margin-top:20px}.trust{margin-top:22px}
+  #hero3d{inset:-4% -16% 0;width:132%;height:104%}
+  .story .wrap{grid-template-columns:1fr}
+  .sticky{top:64px;height:46svh;z-index:1;background:linear-gradient(var(--bg) 82%,transparent);transition:background .9s var(--ease-in-out)}
+  .step-num{bottom:10px}.step-num b{font-size:28px}
+  .steps{padding:4vh 0 10vh}
+  .step{min-height:60svh;justify-content:flex-start;padding-top:6svh}
+  section.block{padding:84px 0}
+  .compare,.buy{grid-template-columns:1fr}
+  .uses{grid-template-columns:1fr 1fr}
+  #buy3d{height:42svh}
+  footer .wrap{grid-template-columns:1fr}
+  .mbar{display:flex}
+}
+@media (max-width:420px){.uses{grid-template-columns:1fr}.use{min-height:170px}.trust{gap:14px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  [data-enter]>*,.stage{opacity:1;transform:none}
+  .step .t{opacity:1;transform:none}
+}
+
+.dmv{background:var(--bg);color:var(--ink)}
+</style>
+<div class="dmv">
+<div class="bar">Doručení <b>do 7 pracovních dnů</b> · Vrácení do 14 dní</div>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#"><i>D</i>Domovík</a>
+    <div class="nav-links"><a href="#jak">Jak funguje</a><a href="#kde">Na co</a><a href="#faq">Otázky</a></div>
+    <a class="cart" href="/cart" aria-label="Košík">Košík <span id="cartN">{{ cart.item_count }}</span></a>
+  </div>
+</nav>
+
+<main>
+<section class="hero" data-bg="#eef3f1">
+  <div class="wrap">
+    <div data-enter>
+      <span class="eyebrow">Novinka</span>
+      <h1>Koupelna čistá. <span class="serif">Záda v klidu.</span></h1>
+      <p class="lead">Aku rotační čistič s teleskopickou tyčí. Vydrhne vanu, dlaždice i spáry, zatímco vy stojíte rovně.</p>
+      <div class="buy-row">
+        <a class="btn" href="#koupit">Koupit čistič <span class="arr">→</span></a>
+        <div class="price">990 Kč<small>konečná cena</small></div>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Do 7 dní</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg>14 dní na vrácení</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg>Záruka 2 roky</span>
+      </div>
+    </div>
+    <div class="stage"><div class="halo"></div><canvas id="hero3d" aria-label="3D model rotačního čističe"></canvas></div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="row">
+  <span>Vana</span><span>Dlaždice</span><span>Spáry</span><span>Sprchový kout</span><span>Umyvadlo</span><span>Kuchyňská linka</span><span>Podlaha</span><span>Schody</span>
+  <span>Vana</span><span>Dlaždice</span><span>Spáry</span><span>Sprchový kout</span><span>Umyvadlo</span><span>Kuchyňská linka</span><span>Podlaha</span><span>Schody</span>
+</div></div>
+
+<section class="story" id="jak">
+  <div class="wrap">
+    <div class="sticky">
+      <canvas id="story3d" aria-label="3D model čističe v detailu"></canvas>
+      <div class="step-num"><b id="stepN">01</b>/ 04</div>
+      <div class="progress"><i id="prog"></i></div>
+    </div>
+    <div class="steps">
+      <div class="step" data-step="0" data-bg="#e4efec">
+        <div class="t"><span class="k">Bez kabelu</span><h2>Bez kabelu. <span class="serif">Bez zásuvky.</span></h2><p>Nabijete, odpojíte a jdete. Žádný kabel, o který byste zakopávali.</p></div>
+      </div>
+      <div class="step" data-step="1" data-bg="#dcebf6">
+        <div class="t"><span class="k">Teleskopická tyč</span><h2>Od podlahy <span class="serif">až ke stropu.</span></h2><p>Tyč vysunete na délku, kterou potřebujete. Spodek vany i horní kachličky bez klečení a štaflí.</p></div>
+      </div>
+      <div class="step" data-step="2" data-bg="#f5ecc9">
+        <div class="t"><span class="k">Výměnné hlavice</span><h2>Plocha, roh <span class="serif">i spára.</span></h2><p>Hlavici vyměníte jedním cvaknutím podle toho, co zrovna čistíte.</p></div>
+      </div>
+      <div class="step" data-step="3" data-bg="#0e2a2d" data-dark>
+        <div class="t"><span class="k">Rotace místo drhnutí</span><h2>Drhne motor. <span class="serif">Ne vaše ruka.</span></h2><p>Kartáč se točí sám. Vy jen vedete tyč po ploše.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" data-bg="#eef3f1">
+  <div class="wrap">
+    <h2 class="h2">Proč ne <span class="serif">obyčejný kartáč?</span></h2>
+    <p class="sub">Ruční kartáč stojí pár korun. Platíte za něj ale kolenama, zády a časem.</p>
+    <div class="compare">
+      <div class="col">
+        <h3>Ruční kartáč</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg>Klečení u vany a ohýbání</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg>Drhnete silou vlastní ruky</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg>Na horní kachlíky štafle</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg>Jeden tvar na všechno</li>
+        </ul>
+      </div>
+      <div class="col us">
+        <h3>Domovík čistič <span class="tag">Náš tip</span></h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#ffc93c" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Stojíte rovně, tyč dosáhne</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#ffc93c" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kartáč točí motor</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#ffc93c" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Od podlahy po strop sprchy</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#ffc93c" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hlavice na plochy, rohy i spáry</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="kde" data-bg="#e6eef9">
+  <div class="wrap">
+    <h2 class="h2">Jeden čistič, <span class="serif">celý byt.</span></h2>
+    <div class="uses">
+      <div class="use"><svg viewBox="0 0 56 56" fill="none"><rect x="6" y="26" width="44" height="14" rx="7" fill="#0e2a2d"/><rect x="10" y="40" width="4" height="8" rx="2" fill="#0e2a2d"/><rect x="42" y="40" width="4" height="8" rx="2" fill="#0e2a2d"/><path d="M14 26V12a5 5 0 0 1 10 0" stroke="#0e2a2d" stroke-width="3"/><circle cx="34" cy="20" r="3" fill="#ffc93c"/><circle cx="41" cy="15" r="2" fill="#ffc93c"/></svg><div><h3>Vana a sprcha</h3><p>Vodní kámen a mýdlo u okraje.</p></div></div>
+      <div class="use"><svg viewBox="0 0 56 56" fill="none"><g fill="#0e2a2d"><rect x="6" y="6" width="20" height="20" rx="3"/><rect x="30" y="6" width="20" height="20" rx="3"/><rect x="6" y="30" width="20" height="20" rx="3"/></g><rect x="30" y="30" width="20" height="20" rx="3" fill="#ffc93c"/></svg><div><h3>Dlaždice a spáry</h3><p>Rovné plochy i úzké mezery.</p></div></div>
+      <div class="use"><svg viewBox="0 0 56 56" fill="none"><rect x="6" y="20" width="44" height="28" rx="4" fill="#0e2a2d"/><rect x="6" y="12" width="44" height="8" rx="3" fill="#ffc93c"/><circle cx="18" cy="16" r="3" fill="#0e2a2d"/><circle cx="38" cy="16" r="3" fill="#0e2a2d"/></svg><div><h3>Kuchyň</h3><p>Dřez, linka a obklad za sporákem.</p></div></div>
+      <div class="use"><svg viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="20" fill="#0e2a2d"/><circle cx="28" cy="28" r="8" fill="#ffc93c"/><g stroke="#ffc93c" stroke-width="3"><path d="M28 10v8M28 38v8M10 28h8M38 28h8"/></g></svg><div><h3>Podlaha a schody</h3><p>Dlažba, rohy a místa u zdi.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="koupit" data-bg="#f3f1ea">
+  <div class="wrap buy">
+    <canvas id="buy3d" aria-label="3D model čističe"></canvas>
+    <div class="buy-card">
+      <span class="eyebrow">Doručení do 7 pracovních dnů</span>
+      <h2 class="h2" style="font-size:clamp(32px,3.6vw,48px);margin-top:12px">Aku rotační čistič</h2>
+      <form class="packs" id="packs">
+        <label class="pack"><span class="l"><input type="radio" name="pack" value="1" checked><span>1 kus<small>Pro jednu domácnost</small></span></span><span class="p">990 Kč</span></label>
+        <label class="pack"><span class="l"><input type="radio" name="pack" value="2"><span>2 kusy<small>Koupelna + kuchyň, nebo dárek · 900 Kč/ks</small></span></span><span class="p">1 799 Kč</span></label>
+      </form>
+      <button class="btn" id="addBtn" type="button">Přidat do košíku · <span id="total">990 Kč</span></button>
+      <div class="mini"><div>Doručení<br>do 7 dní</div><div>Vrácení<br>14 dní</div><div>Záruka<br>2 roky</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="faq" data-bg="#eef3f1">
+  <div class="wrap">
+    <h2 class="h2">Na co se <span class="serif">ptáte.</span></h2>
+    <div class="faq">
+      <details><summary>Jak dlouho trvá doručení?<span class="pm">+</span></summary><p class="a">Do 7 pracovních dnů. Po odeslání vám přijde e-mail s číslem zásilky.</p></details>
+      <details><summary>Můžu čistič vrátit?<span class="pm">+</span></summary><p class="a">Ano, do 14 dní od převzetí bez udání důvodu. Poštovné za vrácení hradí kupující. Postup najdete v obchodních podmínkách.</p></details>
+      <details><summary>Jaká je záruka?<span class="pm">+</span></summary><p class="a">Zákonná záruka je 2 roky od převzetí. Postup reklamace najdete v reklamačním řádu.</p></details>
+      <details><summary>Co je v balení?<span class="pm">+</span></summary><p class="a">Čistič, teleskopická tyč, výměnné hlavice a nabíjecí kabel. Přesný seznam a parametry uvádíme v popisu produktu.</p></details>
+      <details><summary>Jak se nabíjí?<span class="pm">+</span></summary><p class="a">Přes přiložený nabíjecí kabel. Bez kabelu pak čistíte kdekoli.</p></details>
+      <details><summary>Jak zaplatím?<span class="pm">+</span></summary><p class="a">Kartou online. Všechny možnosti platby uvidíte v pokladně.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="close" data-bg="#ffc93c">
+  <div class="wrap">
+    <h2 class="h2">Uklízejte vestoje.</h2>
+    <a class="btn" href="#koupit" style="background:#0e2a2d;color:#fff">Koupit čistič za 990 Kč <span class="arr">→</span></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#" style="color:#fff;padding:0"><i>D</i>Domovík</a><p style="margin-top:14px;max-width:34ch">Praktické věci pro domácnost.</p></div>
+    <div><h4>Nákup</h4><a href="{{ shop.terms_of_service.url }}">Obchodní podmínky</a><a href="{{ shop.refund_policy.url }}">Reklamace a vrácení</a><a href="{{ shop.shipping_policy.url }}">Doprava a platba</a></div>
+    <div><h4>Info</h4><a href="{{ shop.privacy_policy.url }}">Ochrana osobních údajů</a><a href="{{ shop.privacy_policy.url }}">Cookies</a><a href="{{ shop.contact_policy.url | default: '/pages/contact' }}">Kontakt</a></div>
+    <div class="legal">Provozovatel: [JMÉNO], IČO [IČO], [ADRESA] · [E-MAIL] · © 2026 Domovík</div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><div><b>990 Kč</b><small>Doručení do 7 dní</small></div><a class="btn" href="#koupit">Koupit</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>const VARIANT1={{ product.variants[0].id | default: 0 }}, VARIANT2={{ product.variants[1].id | default: 0 }};
+const root=document.querySelector('.dmv');
+
+(function(){
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+/* ---------- background colour per section ---------- */
+const secs=[...document.querySelectorAll('[data-bg]')];
+let cur=null;
+function setBg(el){ if(el===cur) return; cur=el;
+  document.body.style.backgroundColor=el.dataset.bg; root.style.backgroundColor=el.dataset.bg;
+  document.documentElement.style.setProperty('--bg',el.dataset.bg);
+  root.classList.toggle('dark',el.hasAttribute('data-dark'));
+}
+function pickBg(){
+  const mid=innerHeight*0.55; let best=secs[0];
+  for(const s of secs){const r=s.getBoundingClientRect(); if(r.top<=mid && r.bottom>mid){best=s}}
+  setBg(best);
+}
+
+/* ---------- three.js model of the scrubber ---------- */
+if(!window.THREE){document.querySelectorAll('canvas').forEach(c=>c.style.display='none');return}
+function buildScrubber(){
+  const g=new THREE.Group();
+  const white=new THREE.MeshStandardMaterial({color:0xf5f7f6,roughness:.35,metalness:.05});
+  const teal=new THREE.MeshStandardMaterial({color:0x0e2a2d,roughness:.45,metalness:.1});
+  const yellow=new THREE.MeshStandardMaterial({color:0xffc93c,roughness:.4,metalness:.05});
+  const metal=new THREE.MeshStandardMaterial({color:0xc9d1d3,roughness:.22,metalness:.9});
+  const rubber=new THREE.MeshStandardMaterial({color:0x1d2b2d,roughness:.9});
+  const bristleM=new THREE.MeshStandardMaterial({color:0x2a6f6a,roughness:.6});
+
+  // head: motor housing + brush
+  const head=new THREE.Group(); g.add(head);
+  const housing=new THREE.Mesh(new THREE.CylinderGeometry(.42,.48,.36,64),white); housing.position.y=.34; head.add(housing);
+  const cap=new THREE.Mesh(new THREE.SphereGeometry(.42,64,32,0,Math.PI*2,0,Math.PI/2),white); cap.scale.y=.45; cap.position.y=.52; head.add(cap);
+  const band=new THREE.Mesh(new THREE.TorusGeometry(.47,.035,16,80),teal); band.rotation.x=Math.PI/2; band.position.y=.2; head.add(band);
+  const led=new THREE.Mesh(new THREE.TorusGeometry(.2,.018,12,60),new THREE.MeshStandardMaterial({color:0x6fe3c1,emissive:0x2fd6a6,emissiveIntensity:.9})); led.rotation.x=Math.PI/2; led.position.y=.705; head.add(led);
+  const brush=new THREE.Group(); brush.position.y=.12; head.add(brush);
+  const disc=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.09,64),yellow); brush.add(disc);
+  const bristles=new THREE.InstancedMesh(new THREE.CylinderGeometry(.018,.012,.2,6),bristleM,420);
+  const m=new THREE.Matrix4(); let i=0;
+  for(let ring=0;ring<8;ring++){const r=.06+ring*.058; const n=Math.round(10+ring*7.5);
+    for(let k=0;k<n && i<420;k++){const a=k/n*Math.PI*2+ring*.3; m.makeTranslation(Math.cos(a)*r,-.14,Math.sin(a)*r); bristles.setMatrixAt(i++,m)}}
+  bristles.count=i; brush.add(bristles);
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.1,32),teal); hub.position.y=-.02; brush.add(hub);
+
+  // neck joint
+  const joint=new THREE.Mesh(new THREE.SphereGeometry(.13,32,16),teal); joint.position.set(0,.78,0); head.add(joint);
+
+  // pole lower + upper (telescopic)
+  const pole=new THREE.Group(); pole.position.y=.8; g.add(pole);
+  const lower=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,1.5,32),metal); lower.position.y=.75; pole.add(lower);
+  const collar=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.14,32),yellow); collar.position.y=1.5; pole.add(collar);
+  const upperG=new THREE.Group(); upperG.position.y=1.5; pole.add(upperG);
+  const upper=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,1.4,32),metal); upper.position.y=.2; upperG.add(upper);
+  const grip=new THREE.Mesh(new THREE.CylinderGeometry(.11,.1,.62,32),rubber); grip.position.y=1.0; upperG.add(grip);
+  const top=new THREE.Mesh(new THREE.SphereGeometry(.11,32,16),teal); top.position.y=1.32; upperG.add(top);
+  const btn=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.04,24),yellow); btn.rotation.z=Math.PI/2; btn.position.set(.11,1.12,0); upperG.add(btn);
+
+  g.userData={brush,upperG,head,led};
+  return g;
+}
+function makeShadowTex(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+  const gr=x.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(14,42,45,.42)');gr.addColorStop(1,'rgba(14,42,45,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)}
+const shadowTex=makeShadowTex();
+
+function scene3d(canvas,opts){
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.toneMapping=THREE.NoToneMapping;
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8fb3ad,.85));
+  const key=new THREE.DirectionalLight(0xffffff,1.25); key.position.set(3,5,4); scene.add(key);
+  const rim=new THREE.DirectionalLight(0xffe2a0,.9); rim.position.set(-4,2,-3); scene.add(rim);
+  const obj=buildScrubber(); const root=new THREE.Group(); root.add(obj); scene.add(root);
+  const sh=new THREE.Mesh(new THREE.PlaneGeometry(2.4,2.4),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));
+  sh.rotation.x=-Math.PI/2; sh.position.y=-.03; root.add(sh);
+  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix()}
+  new ResizeObserver(resize).observe(canvas); resize();
+  let visible=true; new IntersectionObserver(e=>{visible=e[0].isIntersecting},{rootMargin:'100px'}).observe(canvas);
+  return {renderer,scene,cam,root,obj,get visible(){return visible},render(){renderer.render(scene,cam)}};
+}
+
+/* hero: slow turntable, follows pointer */
+const H=scene3d(document.getElementById('hero3d'));
+H.obj.rotation.z=-.42; H.obj.position.set(.55,-.1,0);
+let px=0,py=0; addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5},{passive:true});
+let intro=0;
+
+/* story: scroll-driven */
+const S=scene3d(document.getElementById('story3d'));
+const steps=[...document.querySelectorAll('.step')]; const storyEl=document.querySelector('.story');
+let sp=0, spT=0;
+/* buy */
+const B=scene3d(document.getElementById('buy3d'));
+B.obj.rotation.z=-.3; B.obj.position.x=.35;
+
+function storyProgress(){const r=storyEl.getBoundingClientRect(); const total=r.height-innerHeight; return clamp(-r.top/Math.max(total,1),0,1)}
+
+let t0=performance.now(), spin=0;
+function frame(now){
+  const dt=Math.min((now-t0)/1000,.05); t0=now; const t=now/1000;
+  intro=Math.min(1,intro+dt*.6);
+  if(H.visible){
+    const e=ease(intro);
+    H.cam.position.set(Math.sin(px*.4)*.6, 1.7+py*.3, lerp(9.5,7.4,e)); H.cam.lookAt(0,1.45,0);
+    H.root.rotation.y = reduce? .6 : lerp(-1.6,.5,e)+t*.25+px*.5;
+    H.obj.userData.brush.rotation.y += dt*(reduce?0:9);
+    H.obj.userData.upperG.position.y=1.5;
+    H.render();
+  }
+  spT=storyProgress(); sp+= (spT-sp)*Math.min(1,dt*6);
+  if(S.visible){
+    const n=steps.length, f=sp*(n-.001), si=Math.floor(f), lf=f-si;
+    // camera keyframes per step: [camY, camZ, lookY, rotY, extend, spinSpeed]
+    const K=[[1.6,8.2,1.5,.4,0,4],[2.2,9.6,2.0,1.6,1,4],[.55,3.2,.35,2.9,1,2],[1.0,5.2,.6,4.4,.6,26]];
+    const a=K[si],b=K[Math.min(si+1,n-1)],k=ease(clamp((lf-.55)/.45,0,1));
+    const v=a.map((x,j)=>lerp(x,b[j],k));
+    S.cam.position.set(0,v[0],v[1]); S.cam.lookAt(0,v[2],0);
+    S.root.rotation.y=v[3]+(reduce?0:Math.sin(t*.6)*.08);
+    S.obj.rotation.z=-.18;
+    S.obj.userData.upperG.position.y=1.5+v[4]*.95;
+    spin=lerp(spin,v[5],dt*3); S.obj.userData.brush.rotation.y+=dt*(reduce?0:spin);
+    S.obj.userData.led.material.emissiveIntensity=.6+Math.min(1,spin/26)*1.4;
+    S.render();
+    document.getElementById('prog').style.width=(sp*100)+'%';
+  }
+  if(B.visible){
+    B.cam.position.set(0,1.7,9.2); B.cam.lookAt(0,1.45,0);
+    B.root.rotation.y=reduce?.5:t*.35; B.obj.userData.brush.rotation.y+=dt*(reduce?0:6);
+    B.render();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* steps on/off + counter */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){steps.forEach(s=>s.classList.remove('on'));e.target.classList.add('on');
+  document.getElementById('stepN').textContent='0'+(+e.target.dataset.step+1)}})},{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(s=>io.observe(s)); steps[0].classList.add('on');
+
+/* scroll handlers */
+const mbar=document.getElementById('mbar'), buyS=document.getElementById('koupit');
+function onScroll(){pickBg(); const r=buyS.getBoundingClientRect(); mbar.classList.toggle('show',scrollY>innerHeight*.7 && !(r.top<innerHeight && r.bottom>0))}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+/* packs + cart */
+const total=document.getElementById('total'), cartN=document.getElementById('cartN'), toast=document.getElementById('toast');
+document.getElementById('packs').addEventListener('change',e=>{total.textContent=e.target.value==='2'?'1 799 Kč':'990 Kč'});
+document.getElementById('addBtn').addEventListener('click',()=>{
+  const q=+document.querySelector('[name=pack]:checked').value; const vid=q===2?VARIANT2:VARIANT1;
+  fetch((window.Shopify&&Shopify.routes?Shopify.routes.root:'/')+'cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[{id:vid,quantity:1}]})})
+   .then(r=>{if(!r.ok) throw 0; location.href='/cart'}).catch(()=>{toast.textContent='Nepodařilo se přidat, zkuste to znovu'; toast.classList.add('show')});
+  cartN.textContent=+cartN.textContent+q;
+  cartN.classList.remove('bump'); void cartN.offsetWidth; cartN.classList.add('bump');
+  toast.textContent='Přidáno do košíku ✓'; toast.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>toast.classList.remove('show'),1800);
+});
+})();
+</script>
+{% schema %}
+{"name":"Domovík landing","settings":[{"type":"product","id":"product","label":"Produkt"}],"presets":[{"name":"Domovík landing"}]}
+{% endschema %}
