@@ -19,6 +19,28 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 const { gsap, ScrollTrigger } = window;
 gsap.registerPlugin(ScrollTrigger);
 
+/* ---------- smooth scroll (Lenis) synced with ScrollTrigger ---------- */
+let lenis = null;
+if (!reduceMotion && window.Lenis) {
+  lenis = new window.Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    wheelMultiplier: 0.9,
+  });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const el = document.querySelector(a.getAttribute('href'));
+      if (!el) return;
+      e.preventDefault();
+      lenis.scrollTo(el, { duration: 1.8 });
+    });
+  });
+}
+
 /* ---------- brand text + fit giant hero name ---------- */
 document.querySelectorAll('[data-brand]').forEach((el) => {
   el.textContent = CONFIG.brand;
@@ -63,35 +85,63 @@ group.add(spinner);
 scene.add(group);
 
 let labelMat, labelCanvas, labelCtx, labelTex;
+let bubbles = null, bubbleData = [];
 
 if (renderer) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 1.0;
 
   /* Studio environment for reflections (no HDR download) */
   const pmrem = new THREE.PMREMGenerator(renderer);
   const env = new THREE.Scene();
-  const room = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), new THREE.MeshBasicMaterial({ color: 0x1a1a1a, side: THREE.BackSide }));
+  const room = new THREE.Mesh(new THREE.BoxGeometry(24, 24, 24), new THREE.MeshBasicMaterial({ color: 0x101012, side: THREE.BackSide }));
   env.add(room);
   const panel = (w, h, color, intensity, pos, look) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), side: THREE.DoubleSide }));
     m.position.set(...pos); m.lookAt(...look); env.add(m);
   };
-  panel(14, 3, 0xffffff, 3.2, [0, 9, 2], [0, 0, 0]);       // top softbox
-  panel(3, 12, 0xffffff, 2.4, [-9, 1, 3], [0, 0, 0]);      // left strip
-  panel(3, 12, 0xffffff, 1.6, [9, 0, 4], [0, 0, 0]);       // right strip
-  panel(10, 4, 0xff4a1c, 1.4, [0, -6, -6], [0, 0, 0]);     // brand-coloured bounce
-  scene.environment = pmrem.fromScene(env, 0.04).texture;
+  panel(16, 3, 0xffffff, 4.0, [0, 10, 2], [0, 0, 0]);      // top softbox
+  panel(2.2, 14, 0xffffff, 3.2, [-9, 1, 4], [0, 0, 0]);    // left strip (crisp highlight)
+  panel(1.2, 14, 0xffffff, 2.2, [9, 0, 3], [0, 0, 0]);     // right strip
+  panel(1.0, 14, 0xffffff, 2.6, [3, 0, -10], [0, 0, 0]);   // back rim
+  panel(12, 5, 0xff4a1c, 1.6, [0, -7, -4], [0, 0, 0]);     // brand-coloured bounce
+  panel(6, 6, 0xffd9c9, 0.6, [-6, -4, 8], [0, 0, 0]);      // warm front fill
+  scene.environment = pmrem.fromScene(env, 0.035).texture;
   pmrem.dispose();
 
-  const key = new THREE.DirectionalLight(0xffffff, 1.6);
+  const key = new THREE.DirectionalLight(0xffffff, 1.4);
   key.position.set(-3, 4, 5);
-  scene.add(key, new THREE.AmbientLight(0xffffff, 0.25));
+  const rim = new THREE.DirectionalLight(0xffffff, 2.6);
+  rim.position.set(2.5, 2, -5);
+  const rim2 = new THREE.DirectionalLight(0xffb59c, 1.4);
+  rim2.position.set(-3, -1, -4);
+  scene.add(key, rim, rim2, new THREE.AmbientLight(0xffffff, 0.2));
+
+  /* ---- procedural textures: brushed lids + condensation ---- */
+  const brushed = (() => {
+    const c = document.createElement('canvas'); c.width = 8; c.height = 512;
+    const x = c.getContext('2d');
+    for (let y = 0; y < 512; y++) { const v = 90 + Math.random() * 90; x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(0, y, 8, 1); }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+  })();
+  const drops = (() => {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+    const x = c.getContext('2d');
+    x.fillStyle = '#000'; x.fillRect(0, 0, 1024, 512);
+    let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 900; i++) {
+      const px = rnd() * 1024, py = rnd() * 512, r = 1 + rnd() * rnd() * 7;
+      const g = x.createRadialGradient(px - r * 0.3, py - r * 0.3, 0, px, py, r);
+      g.addColorStop(0, '#fff'); g.addColorStop(0.7, '#888'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = g; x.beginPath(); x.ellipse(px, py, r, r * 1.15, 0, 0, Math.PI * 2); x.fill();
+    }
+    const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; return t;
+  })();
 
   /* ---- can geometry (radius ~0.66, height ~2.46) ---- */
   const R = 0.66;
-  const metal = new THREE.MeshStandardMaterial({ color: 0xd4d4d8, metalness: 1, roughness: 0.22, side: THREE.DoubleSide });
+  const metal = new THREE.MeshStandardMaterial({ color: 0xdadade, metalness: 1, roughness: 0.28, roughnessMap: brushed, side: THREE.DoubleSide });
 
   labelCanvas = document.createElement('canvas');
   labelCanvas.width = 2048; labelCanvas.height = 1024;
@@ -103,10 +153,14 @@ if (renderer) {
   labelMat = new THREE.MeshPhysicalMaterial({
     map: labelTex,
     color: new THREE.Color(CONFIG.flavors[0].color),
-    metalness: 0.25,
-    roughness: 0.32,
+    metalness: 0.35,
+    roughness: 0.3,
     clearcoat: 1,
-    clearcoatRoughness: 0.18,
+    clearcoatRoughness: 0.12,
+    bumpMap: drops,
+    bumpScale: 1.2,
+    sheen: 0.4,
+    sheenColor: new THREE.Color(0xffffff),
   });
 
   const body = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 2.0, 96, 1, true), labelMat);
@@ -123,6 +177,48 @@ if (renderer) {
   spinner.add(tab);
 
   spinner.rotation.y = -Math.PI / 2;
+
+  /* ---- rising bubbles around the can ---- */
+  const bc = document.createElement('canvas'); bc.width = bc.height = 64;
+  const bx = bc.getContext('2d');
+  const rg = bx.createRadialGradient(32, 32, 18, 32, 32, 31);
+  rg.addColorStop(0, 'rgba(255,255,255,0.06)'); rg.addColorStop(0.75, 'rgba(255,255,255,0.35)'); rg.addColorStop(0.92, 'rgba(255,255,255,0.95)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+  bx.fillStyle = rg; bx.beginPath(); bx.arc(32, 32, 31, 0, Math.PI * 2); bx.fill();
+  bx.fillStyle = 'rgba(255,255,255,0.95)'; bx.beginPath(); bx.ellipse(23, 22, 5, 3.5, -0.7, 0, Math.PI * 2); bx.fill();
+  const bTex = new THREE.CanvasTexture(bc); bTex.colorSpace = THREE.SRGBColorSpace;
+
+  const N = window.innerWidth < 820 ? 36 : 70;
+  const pos = new Float32Array(N * 3), col = new Float32Array(N * 4);
+  bubbleData = [];
+  for (let i = 0; i < N; i++) {
+    const a = Math.random() * Math.PI * 2, r = 0.9 + Math.random() * 1.6;
+    bubbleData.push({ a, r, y: -2.2 + Math.random() * 4.6, sp: 0.25 + Math.random() * 0.55, ph: Math.random() * 6.28 });
+  }
+  const bGeo = new THREE.BufferGeometry();
+  bGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  bGeo.setAttribute('color', new THREE.BufferAttribute(col, 4));
+  bubbles = new THREE.Points(bGeo, new THREE.PointsMaterial({
+    map: bTex, size: 0.16, sizeAttenuation: true, transparent: true, depthWrite: false, vertexColors: true,
+  }));
+  scene.add(bubbles);
+}
+
+function updateBubbles(dt, t) {
+  if (!bubbles) return;
+  const p = bubbles.geometry.attributes.position.array, c = bubbles.geometry.attributes.color.array;
+  bubbleData.forEach((b, i) => {
+    b.y += b.sp * dt;
+    if (b.y > 2.4) { b.y = -2.2; b.a = Math.random() * Math.PI * 2; }
+    const wob = Math.sin(t * 2 + b.ph) * 0.06;
+    p[i * 3] = Math.cos(b.a) * b.r + wob;
+    p[i * 3 + 1] = b.y;
+    p[i * 3 + 2] = Math.sin(b.a) * b.r * 0.6;
+    const fade = Math.min(1, (b.y + 2.2) / 0.8, (2.4 - b.y) / 0.8);
+    c[i * 4] = c[i * 4 + 1] = c[i * 4 + 2] = 1;
+    c[i * 4 + 3] = fade * 0.85;
+  });
+  bubbles.geometry.attributes.position.needsUpdate = true;
+  bubbles.geometry.attributes.color.needsUpdate = true;
 }
 
 /* label artwork: drawn white/black, tinted by material colour → smooth colour tweens */
@@ -130,6 +226,18 @@ function drawLabel(flavorName) {
   if (!labelCtx) return;
   const c = labelCtx, W = 2048, H = 1024;
   c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+  // wave motif (tinted by flavour colour)
+  c.strokeStyle = 'rgba(0,0,0,0.09)'; c.lineWidth = 10;
+  for (let row = 0; row < 14; row++) {
+    const y0 = 120 + row * 58;
+    c.beginPath();
+    for (let x = 0; x <= W; x += 16) c.lineTo(x, y0 + Math.sin((x / W) * Math.PI * 8 + row * 0.6) * 18);
+    c.stroke();
+  }
+  // bubble dots
+  c.fillStyle = 'rgba(0,0,0,0.12)';
+  let s = 3; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 70; i++) { c.beginPath(); c.arc(rnd() * W, 110 + rnd() * (H - 220), 4 + rnd() * 14, 0, Math.PI * 2); c.fill(); }
   c.fillStyle = '#0d0d0d';
   c.fillRect(0, 0, W, 34); c.fillRect(0, H - 34, W, 34);
   c.fillRect(0, 70, W, 8); c.fillRect(0, H - 78, W, 8);
@@ -257,7 +365,8 @@ const chips = CONFIG.flavors.map((f, i) => {
     // scroll to the slice of the sticky section that belongs to this flavour
     const st = flavorTrigger;
     const y = st.start + (st.end - st.start) * ((i + 0.5) / CONFIG.flavors.length);
-    window.scrollTo({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
+    if (lenis) lenis.scrollTo(y, { duration: 1.2 });
+    else window.scrollTo({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
     setFlavor(i);
   });
   chipsEl.appendChild(b);
@@ -312,12 +421,15 @@ if (window.matchMedia('(pointer: fine)').matches) {
   }, { passive: true });
 }
 
-let vw = 0, vh = 0, mobile = false;
+let vw = 0, vh = 0, mobile = false, P = poses(false);
+let maxDpr = 2, dpr = 1;
 function resize() {
   vw = window.innerWidth; vh = window.innerHeight;
   mobile = vw / vh < 0.85 || vw < 820;
+  P = poses(mobile);
   if (!renderer) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.75 : 2);
+  maxDpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.6 : 2);
+  dpr = maxDpr;
   renderer.setPixelRatio(dpr);
   renderer.setSize(vw, vh, false);
   camera.aspect = vw / vh;
@@ -330,17 +442,27 @@ const smooth = (t) => t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t;
 const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
 
-let last = performance.now(), time = 0;
-function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000);
-  last = now;
-  time += dt;
+let time = 0;
+// adaptive resolution: if frames are slow, render fewer pixels (keeps motion smooth)
+let ftAcc = 0, ftN = 0, goodStreak = 0;
+function adapt(dtMs) {
+  ftAcc += dtMs; ftN++;
+  if (ftN < 45) return;
+  const avg = ftAcc / ftN; ftAcc = 0; ftN = 0;
+  if (avg > 21 && dpr > 1) { dpr = Math.max(1, dpr - 0.25); renderer.setPixelRatio(dpr); renderer.setSize(vw, vh, false); goodStreak = 0; }
+  else if (avg < 14 && dpr < maxDpr && ++goodStreak > 4) { dpr = Math.min(maxDpr, dpr + 0.25); renderer.setPixelRatio(dpr); renderer.setSize(vw, vh, false); goodStreak = 0; }
+}
+const white = new THREE.Color(1, 1, 1);
 
-  pSmooth += (pTarget - pSmooth) * (reduceMotion ? 1 : Math.min(1, dt * 5));
+function frame(_t, deltaMs) {
+  const dt = Math.min(0.05, deltaMs / 1000);
+  time += dt;
+  adapt(deltaMs);
+
+  pSmooth += (pTarget - pSmooth) * (reduceMotion ? 1 : Math.min(1, dt * 7));
   mouse.sx += (mouse.x - mouse.sx) * Math.min(1, dt * 3);
   mouse.sy += (mouse.y - mouse.sy) * Math.min(1, dt * 3);
 
-  const P = poses(mobile);
   const i = Math.min(P.length - 2, Math.floor(pSmooth));
   const t = smooth(Math.min(1, Math.max(0, pSmooth - i)));
   const a = P[i], b = P[i + 1];
@@ -362,12 +484,20 @@ function frame(now) {
   const idle = reduceMotion ? 0 : time * 0.35;
   spinner.rotation.y = -Math.PI / 2 + idle + pSmooth * Math.PI * 1.25 + spin.v;
 
-  if (renderer) renderer.render(scene, camera);
-  requestAnimationFrame(frame);
+  if (bubbles) {
+    bubbles.position.copy(group.position);
+    bubbles.scale.setScalar(group.scale.x);
+    bubbles.material.color.copy(labelMat.color).lerp(white, 0.45);
+    if (!reduceMotion) updateBubbles(dt, time);
+  }
+
+  renderer.render(scene, camera);
 }
 
 if (renderer) {
-  requestAnimationFrame((n) => { last = n; frame(n); requestAnimationFrame(() => canvas.classList.add('is-ready')); });
+  if (reduceMotion) updateBubbles(0, 0);
+  gsap.ticker.add(frame);
+  requestAnimationFrame(() => requestAnimationFrame(() => canvas.classList.add('is-ready')));
 } else {
   canvas.remove();
 }

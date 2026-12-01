@@ -23,12 +23,20 @@
   <main>
     <!-- HERO -->
     <section class="sec hero" id="top" data-bg="#ff4a1c" data-fg="#0d0d0d">
+      <div class="hero__glow" aria-hidden="true"></div>
       <h1 class="hero__name" data-brand aria-label="VLNA">VLNA</h1>
       <div class="hero__foot">
         <p class="hero__tag">Perlivá limonáda.<br>Žádný kompromis.</p>
         <p class="hero__hint"><span>Scrolluj</span><i></i></p>
       </div>
     </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Bez cukru navíc</span><b>✺</b><span>30 % ovoce</span><b>✺</b><span>Ostré bublinky</span><b>✺</b><span>Vyrobeno v Česku</span><b>✺</b>
+        <span>Bez cukru navíc</span><b>✺</b><span>30 % ovoce</span><b>✺</b><span>Ostré bublinky</span><b>✺</b><span>Vyrobeno v Česku</span><b>✺</b>
+      </div>
+    </div>
 
     <!-- PROČ -->
     <section class="sec why" id="proc" data-bg="#0d0d0d" data-fg="#f3ede3">
@@ -84,6 +92,7 @@
 
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>
