@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "lumora": { "type": "lumora-product", "settings": {} }
+  },
+  "order": ["lumora"]
+}
