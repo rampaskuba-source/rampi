@@ -148,7 +148,7 @@
     <h2>How Lumora works, in three steps</h2>
     <p class="muted">A short session at home, then top-ups when you notice regrowth.</p>
     <div class="steps">
-      {%- for i in (4..6) -%}
+      {%- for i in (4..6) -%}<div>
         {%- assign m = p.media[i] -%}
         {%- if m -%}<figure class="pic">{{ m | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(max-width: 989px) 100vw, 33vw', alt: m.alt }}</figure>
         {%- else -%}<div class="pic slot">{% case i %}{% when 4 %}Supplier photo: shaved lower leg, patch test{% when 5 %}Supplier photo: in use – woman, lower leg{% else %}Supplier photo: in use – woman, underarm{% endcase %}</div>{%- endif -%}
@@ -157,7 +157,7 @@
           {%- when 5 -%}<h3>2. Flash</h3><p>Choose a level ({{ section.settings.energy_levels }} levels – start low). Place the window flat on the skin and flash. {{ section.settings.sensor_line }} Wear the included goggles.</p>
           {%- else -%}<h3>3. Repeat, then maintain</h3><p>Use it regularly during the first weeks, then switch to occasional top-ups when you notice regrowth. Follow the exact schedule in the user manual.</p>
         {%- endcase -%}
-      {%- endfor -%}
+      </div>{%- endfor -%}
     </div>
   </div>
 </section>

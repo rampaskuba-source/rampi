@@ -1,6 +1,6 @@
 {
   "sections": {
-    "lumora": { "type": "lumora-product", "settings": {} }
+    "lumora": { "type": "lumora-product", "settings": { "product": "lumora-ipl-hair-removal" } }
   },
   "order": ["lumora"]
 }
