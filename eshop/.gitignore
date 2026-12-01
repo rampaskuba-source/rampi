@@ -2,3 +2,6 @@ web/v4/assets/
 web/v4/.taste-skill/
 web/lumora/assets/
 web/lumora/.taste-skill/
+web/lumora/assets/*
+!web/lumora/assets/img/
+web/lumora/.taste-skill/

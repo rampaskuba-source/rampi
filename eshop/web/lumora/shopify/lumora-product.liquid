@@ -1,0 +1,343 @@
+{%- comment -%}
+  Lumora – one-product landing section (EN, EUR). Put in sections/lumora-product.liquid,
+  add it to the product template (or the home page and pick the product in the section settings).
+  Copy: eshop/web/lumora/copy.md. Placeholders in [BRACKETS] must be filled from the supplier before launch.
+  Never "permanent", "painless", "laser", no before/after, no invented reviews.
+{%- endcomment -%}
+{%- liquid
+  assign p = section.settings.product | default: product
+  if p == blank
+    assign p = product
+  endif
+  assign v = p.selected_or_first_available_variant
+-%}
+<div class="lu" id="lu-{{ section.id }}">
+<style>
+  #lu-{{ section.id }} { --bg:#dedad3; --surface:#d3cec6; --ink:#0a0a0a; --muted:#55514c; --accent:#256f82; --accent-ink:#fff; --inv:#0a0a0a; --inv-ink:#dedad3; --line:rgba(10,10,10,.14); --r:14px;
+    background:var(--bg); color:var(--ink); font-family:"Albert Sans",system-ui,sans-serif; font-size:17px; line-height:1.55; overflow-x:clip; }
+  #lu-{{ section.id }} * { box-sizing:border-box; }
+  .lu .wrap { width:min(1280px, 100% - 32px); margin-inline:auto; }
+  .lu section { padding-block:clamp(64px, 10vw, 128px); }
+  .lu h1, .lu h2 { font-weight:400; letter-spacing:-.03em; line-height:1.05; margin:0 0 .4em; }
+  .lu h1 { font-size:clamp(40px, 6vw, 72px); }
+  .lu h2 { font-size:clamp(30px, 4vw, 48px); }
+  .lu h3 { font-size:20px; font-weight:500; margin:0 0 .3em; }
+  .lu p { margin:0 0 1em; max-width:64ch; }
+  .lu .muted { color:var(--muted); }
+  .lu .lead { font-size:clamp(18px, 1.6vw, 21px); }
+  .lu .label { font-size:14px; font-weight:500; margin-bottom:12px; }
+  .lu .grid { display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:32px; align-items:center; }
+  .lu .c6 { grid-column:span 6; } .lu .c6b { grid-column:7 / span 6; } .lu .c7 { grid-column:span 7; } .lu .c5b { grid-column:8 / span 5; }
+  .lu .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 24px; background:var(--accent); color:var(--accent-ink); border:0; border-radius:4px; font:500 16px/1 inherit; font-family:inherit; text-decoration:none; cursor:pointer;
+    transition:transform .16s cubic-bezier(.23,1,.32,1), background-color .16s ease-out; }
+  .lu .btn:hover { background:color-mix(in oklab, var(--accent) 86%, #000); }
+  .lu .btn:active { transform:scale(.97); }
+  .lu .btn--ghost { background:transparent; color:inherit; text-decoration:underline; text-underline-offset:4px; padding:0 8px; }
+  .lu .btn--ghost:hover { background:transparent; }
+  .lu .btn[disabled] { opacity:.6; cursor:progress; }
+  /* hero */
+  .lu .hero { position:relative; min-height:min(92vh, 900px); display:grid; align-items:center; padding:0; overflow:hidden; }
+  .lu .hero__bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:70% 50%; }
+  .lu .hero__card { position:relative; background:var(--bg); border-radius:var(--r); padding:clamp(24px, 3vw, 48px); max-width:620px; margin-block:96px;
+    animation:lu-in .6s cubic-bezier(.23,1,.32,1) both; }
+  @keyframes lu-in { from { opacity:0; transform:translateY(12px); } }
+  .lu .row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .lu .facts { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px 24px; margin:28px 0 0; font-size:14px; }
+  .lu .facts dt { color:var(--muted); } .lu .facts dd { margin:0; font-weight:500; }
+  /* pictures */
+  .lu .pic { margin:0; border-radius:var(--r); overflow:hidden; background:var(--surface); aspect-ratio:var(--ar, 4/3); }
+  .lu .pic img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s cubic-bezier(.23,1,.32,1); }
+  .lu .pic:hover img { transform:scale(1.03); }
+  .lu .slot { display:grid; place-items:center; text-align:center; padding:24px; color:var(--muted); font-size:14px; border:1.5px dashed rgba(10,10,10,.28); }
+  .lu .ticks { list-style:none; padding:0; margin:0; display:grid; gap:8px; }
+  .lu .ticks li { position:relative; padding-left:26px; }
+  .lu .ticks li::before { content:""; position:absolute; left:2px; top:.45em; width:12px; height:7px; border-left:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(-45deg); }
+  /* steps */
+  .lu .steps { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:32px; margin-top:40px; counter-reset:s; }
+  .lu .steps .pic { --ar: 4/5; margin-bottom:20px; }
+  /* fit */
+  .lu .inverse { background:var(--inv); color:var(--inv-ink); }
+  .lu .inverse .muted { color:#a9a6a0; }
+  .lu .fit { display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:32px; }
+  .lu .fit__row { display:grid; grid-template-columns:28px 1fr; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid rgba(222,218,211,.16); }
+  .lu .sw { width:28px; height:28px; border-radius:50%; background:var(--c); border:1px solid rgba(222,218,211,.3); }
+  .lu .sw--none { background:transparent; border-style:dashed; }
+  /* rows, table, faq */
+  .lu .rows { list-style:none; padding:0; margin:0; }
+  .lu .rows li { display:grid; grid-template-columns:1fr auto; gap:4px 24px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .lu .rows li p { grid-column:1 / -1; margin:0; }
+  .lu .rows b { font-weight:500; }
+  .lu .scroll { overflow-x:auto; }
+  .lu table { width:100%; border-collapse:collapse; font-size:15px; min-width:640px; }
+  .lu th, .lu td { text-align:left; padding:12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .lu thead th { color:var(--muted); font-weight:500; }
+  .lu .us { background:color-mix(in oklab, var(--accent) 10%, transparent); }
+  .lu .faq { display:grid; grid-template-columns:1fr 1fr; gap:0 48px; }
+  .lu .faq div { padding:20px 0; border-bottom:1px solid var(--line); }
+  /* buy */
+  .lu .gallery { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .lu .gallery > :first-child { grid-column:1 / -1; }
+  .lu .gallery .pic { --ar: 1/1; } .lu .gallery > :first-child { --ar: 4/3; }
+  .lu .order { display:grid; gap:20px; align-self:start; }
+  .lu .price { font-size:clamp(32px, 3.5vw, 44px); font-variant-numeric:tabular-nums; margin:0; }
+  .lu fieldset { border:0; padding:0; margin:0; display:grid; gap:12px; }
+  .lu .variant { display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; min-height:56px; padding:14px 16px; border:1.5px solid rgba(10,10,10,.3); border-radius:8px; cursor:pointer; transition:border-color .16s ease-out, background-color .16s ease-out; }
+  .lu .variant:has(input:checked) { border-color:var(--accent); background:color-mix(in oklab, var(--accent) 8%, transparent); }
+  .lu .variant input { accent-color:var(--accent); width:18px; height:18px; margin:0; }
+  .lu .variant small { display:block; color:var(--muted); font-size:14px; }
+  .lu .order .btn { width:100%; min-height:56px; font-size:18px; }
+  .lu .status { min-height:1.4em; font-size:14px; color:var(--muted); margin:0; }
+  .lu .bar { position:fixed; left:0; right:0; bottom:0; z-index:20; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:var(--bg); border-top:1px solid var(--line); display:none; }
+  .lu .bar .btn { width:100%; }
+  @media (max-width: 989px) {
+    .lu .grid { grid-template-columns:1fr; gap:24px; }
+    .lu .c6, .lu .c6b, .lu .c7, .lu .c5b { grid-column:1 / -1; }
+    .lu .steps, .lu .fit, .lu .faq { grid-template-columns:1fr; }
+    .lu .hero { align-items:end; }
+    .lu .hero__card { margin:45vh 0 16px; }
+    .lu .bar { display:block; }
+  }
+  @media (prefers-reduced-motion: reduce) { .lu * { animation:none !important; transition:none !important; } }
+</style>
+
+<section class="hero" aria-labelledby="lu-h1-{{ section.id }}">
+  {%- if section.settings.hero_image != blank -%}
+    {{ section.settings.hero_image | image_url: width: 2000 | image_tag: class: 'hero__bg', loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '600, 1000, 1500, 2000', alt: section.settings.hero_image.alt }}
+  {%- elsif p.featured_media -%}
+    {{ p.featured_media | image_url: width: 2000 | image_tag: class: 'hero__bg', loading: 'eager', fetchpriority: 'high', sizes: '100vw', alt: p.featured_media.alt }}
+  {%- endif -%}
+  <div class="wrap">
+    <div class="hero__card">
+      <p class="label">At-home IPL hair reduction · {{ v.price | money_without_trailing_zeros }}</p>
+      <h1 id="lu-h1-{{ section.id }}">Stubble back by morning? Shave less.</h1>
+      <p class="lead">Lumora is an at-home IPL device for long-lasting hair reduction on legs, underarms, bikini line – and chest and shoulders too. A short weekly routine instead of a daily razor.</p>
+      <div class="row"><a class="btn" href="#lu-buy-{{ section.id }}">Get Lumora – {{ v.price | money_without_trailing_zeros }}</a><a class="btn btn--ghost" href="#lu-fit-{{ section.id }}">Will it work on my hair?</a></div>
+      <dl class="facts">
+        <div><dt>Ships from</dt><dd>The EU · {{ section.settings.delivery_days }} working days</dd></div>
+        <div><dt>Change your mind</dt><dd>14-day right of withdrawal</dd></div>
+        <div><dt>Warranty</dt><dd>{{ section.settings.warranty }}</dd></div>
+        <div><dt>Checkout</dt><dd>Secure checkout</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap grid">
+    <div class="c6">
+      <h2>Shaving every day. Itching every night.</h2>
+      <p>You know the routine. Shave in the morning, and the stubble "reappears overnight". Frequent shaving and waxing leave razor bumps, ingrown hairs and that itch that drives you crazy. Waxing hurts and lasts only a few weeks. Salon light treatments mean appointments and paying for multiple sessions.</p>
+      <p class="lead"><b>Light, not blades.</b></p>
+      <p>Lumora uses intense pulsed light (IPL). The light is absorbed by the pigment in dark hair and targets the hair at the root. With regular sessions, many people see less regrowth – and the hair that comes back is often finer and sparser. Results vary from person to person and need maintenance sessions to keep.</p>
+      <ul class="ticks">
+        <li>Less shaving, fewer razor bumps – because you shave less often</li>
+        <li>Do it at home, in private, on your own time</li>
+        <li>One device for women and men – legs, underarms, bikini line, arms, chest, shoulders</li>
+      </ul>
+    </div>
+    {%- assign m1 = p.media[3] -%}
+    {%- if m1 -%}<figure class="pic c6b">{{ m1 | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(max-width: 989px) 100vw, 50vw', alt: m1.alt }}</figure>
+    {%- else -%}<div class="pic slot c6b">Supplier photo: lifestyle – device on a bathroom shelf</div>{%- endif -%}
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How Lumora works, in three steps</h2>
+    <p class="muted">A short session at home, then top-ups when you notice regrowth.</p>
+    <div class="steps">
+      {%- for i in (4..6) -%}
+        {%- assign m = p.media[i] -%}
+        {%- if m -%}<figure class="pic">{{ m | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(max-width: 989px) 100vw, 33vw', alt: m.alt }}</figure>
+        {%- else -%}<div class="pic slot">{% case i %}{% when 4 %}Supplier photo: shaved lower leg, patch test{% when 5 %}Supplier photo: in use – woman, lower leg{% else %}Supplier photo: in use – woman, underarm{% endcase %}</div>{%- endif -%}
+        {%- case i -%}
+          {%- when 4 -%}<h3>1. Shave and test</h3><p>Shave the area so the light reaches the root, not the surface hair. Do a small patch test 24 hours before your first full session.</p>
+          {%- when 5 -%}<h3>2. Flash</h3><p>Choose a level ({{ section.settings.energy_levels }} levels – start low). Place the window flat on the skin and flash. {{ section.settings.sensor_line }} Wear the included goggles.</p>
+          {%- else -%}<h3>3. Repeat, then maintain</h3><p>Use it regularly during the first weeks, then switch to occasional top-ups when you notice regrowth. Follow the exact schedule in the user manual.</p>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="inverse" id="lu-fit-{{ section.id }}">
+  <div class="wrap">
+    <h2>Honest fit check – before you buy.</h2>
+    <p class="lead">IPL works on contrast: dark hair on lighter skin. If that's not you, please don't buy – we'd rather tell you now.</p>
+    <div class="fit">
+      <div>
+        <p class="lead">✓ Good fit</p>
+        <div class="fit__row"><span class="sw" style="--c:#1a1410"></span><span>Dark brown or black hair</span></div>
+        <div class="fit__row"><span class="sw" style="--c:linear-gradient(90deg,#f3d9c4 50%,#b07a52 50%)"></span><span>Light to medium-brown skin</span></div>
+        <div class="fit__row"><span class="sw sw--none"></span><span>Legs, underarms, bikini line, arms, chest, shoulders</span></div>
+      </div>
+      <div>
+        <p class="lead">✗ Not suitable</p>
+        <div class="fit__row"><span class="sw" style="--c:#e6c879"></span><span>Blonde hair</span></div>
+        <div class="fit__row"><span class="sw" style="--c:#a8461f"></span><span>Red hair</span></div>
+        <div class="fit__row"><span class="sw" style="--c:#c9c7c2"></span><span>Grey or white hair</span></div>
+        <div class="fit__row"><span class="sw" style="--c:#4a2c1d"></span><span>Very dark skin (Fitzpatrick types V–VI) – risk of burns and pigment changes</span></div>
+        <div class="fit__row"><span class="sw sw--none"></span><span>Recently tanned skin, tattoos, dark moles, {{ section.settings.contraindications }}</span></div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:24px">Not sure about your skin tone? Compare with the skin-tone chart in the manual or contact us at {{ shop.email }} before ordering.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap grid" style="align-items:start">
+    <div class="c6">
+      <h2>Real expectations. Hair reduction takes a few weeks.</h2>
+      <p class="muted">Individual results vary. Lumora is designed for hair reduction, not permanent hair removal.</p>
+    </div>
+    <ol class="rows c6b">
+      <li><b>First session</b><span>Week 1</span><p>You'll feel a warm snap on the skin, often compared to an elastic band. Some areas (around the knee, bony spots) feel stronger – lower the level there. Hair grows back as usual at first.</p></li>
+      <li><b>Keep going</b><span>Weeks 2–4</span><p>Regular sessions as the manual says. Many people only start to notice a difference around the third session. That's normal – don't stop now.</p></li>
+      <li><b>Less regrowth</b><span>Weeks 4–12</span><p>Fewer hairs come back and you reach for the razor less often. Thicker, coarser hair (e.g. men's chest) usually takes longer.</p></li>
+      <li><b>Maintenance</b><span>After that</span><p>Hair reduction is not forever. Occasional top-up sessions keep results.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap grid">
+    {%- assign m7 = p.media[7] -%}
+    {%- if m7 -%}<figure class="pic c6" style="--ar:4/5">{{ m7 | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(max-width: 989px) 100vw, 50vw', alt: m7.alt }}</figure>
+    {%- else -%}<div class="pic slot c6" style="--ar:4/5">Supplier photo: in use – man, forearm or chest</div>{%- endif -%}
+    <div class="c6b">
+      <h2>For men: chest and shoulders, sorted at home.</h2>
+      <p class="lead">No wax strips. No razor itch on your chest. No appointments.</p>
+      <p>Dark, coarse hair has plenty of pigment for IPL to target – that's a good starting point. It usually needs more sessions than finer hair, so be patient.</p>
+      <ul class="ticks">
+        <li>Chest, shoulders, arms, stomach: easy to do yourself.</li>
+        <li>Back: let's be honest – you can't reach it alone. Ask a partner or friend to help. (Bundle tip: 2 devices for 179 €.)</li>
+        <li>Not for the face or beard area.</li>
+        <li>Same honesty rule: works on dark hair, not on grey or blonde hair.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Lumora vs. razor, wax and salon</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th></th><th>Razor</th><th>Waxing</th><th>Salon light / laser</th><th class="us">Lumora (at-home IPL)</th></tr></thead>
+        <tbody>
+          <tr><th>How it works</th><td>Cuts hair at the surface</td><td>Pulls hair from the root</td><td>Light treatment by a professional</td><td class="us">Light treatment at home</td></tr>
+          <tr><th>How often</th><td>Every 1–3 days</td><td>Every few weeks</td><td>Course of appointments + top-ups</td><td class="us">Regular sessions, then top-ups</td></tr>
+          <tr><th>Appointments</th><td>No</td><td>Usually</td><td>Yes</td><td class="us">No</td></tr>
+          <tr><th>Sensation</th><td>Can cause razor bumps, itch</td><td>Painful for many</td><td>Varies</td><td class="us">Warm snap; adjustable levels</td></tr>
+          <tr><th>Cost</th><td>Ongoing (blades, gel)</td><td>Ongoing per visit</td><td>Per session</td><td class="us">One-off {{ v.price | money_without_trailing_zeros }} + time</td></tr>
+          <tr><th>Works on light/grey hair</th><td>Yes</td><td>Yes</td><td>Depends on technology</td><td class="us"><b>No</b> – dark hair only</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:16px">Lumora isn't for everyone (see fit check). If it suits your hair and skin, it's the one option you buy once and use at home.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Questions people ask before buying</h2>
+    <div class="faq">
+      <div><h3>Is it permanent?</h3><p>No. IPL gives long-lasting hair reduction with regular use. Some hair can grow back over time, so occasional maintenance sessions keep results.</p></div>
+      <div><h3>Does it hurt?</h3><p>Most people describe a warm snap, like an elastic band. It can feel stronger on bony areas. Start on the lowest level and go up when you're comfortable. If it hurts, stop.</p></div>
+      <div><h3>Will it work on my hair and skin?</h3><p>It works best on dark brown or black hair on light to medium-brown skin. It does not work on blonde, red, grey or white hair, and it must not be used on very dark skin. See the fit check above.</p></div>
+      <div><h3>When will I see a difference?</h3><p>Usually not straight away. Many users notice a change around the third session. Thicker hair takes longer. Results vary.</p></div>
+      <div><h3>How long does a session take?</h3><p>Depends on the area – small areas like underarms are quick, full legs take longer. {{ section.settings.session_line }}</p></div>
+      <div><h3>Is it a laser?</h3><p>No. Lumora uses intense pulsed light (IPL), a broad-spectrum light – not a laser.</p></div>
+      <div><h3>Is it safe?</h3><p>Use it exactly as the manual says: patch test first, wear the goggles, never flash towards the eyes, don't use on tattoos, dark moles, tanned or broken skin. {{ section.settings.contraindications }}</p></div>
+      <div><h3>How many flashes does it have?</h3><p>{{ section.settings.flashes }} flashes.</p></div>
+      <div><h3>Can men use it?</h3><p>Yes – on chest, shoulders, arms, stomach and legs. The back needs a second pair of hands. Coarse hair usually needs more sessions.</p></div>
+      <div><h3>What if I change my mind?</h3><p>You have a 14-day right of withdrawal from the day you receive your order. {% if shop.refund_policy %}<a href="{{ shop.refund_policy.url }}">Read the refund policy</a>.{% endif %}</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="lu-buy-{{ section.id }}">
+  <div class="wrap grid" style="align-items:start">
+    <div class="gallery c7">
+      {%- for i in (0..2) -%}
+        {%- assign m = p.media[i] -%}
+        {%- if m -%}<figure class="pic">{{ m | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(max-width: 989px) 100vw, 58vw', alt: m.alt }}</figure>
+        {%- else -%}<div class="pic slot">{% case i %}{% when 0 %}Supplier photo: packshot on white, front{% when 1 %}Supplier photo: flash window and level buttons{% else %}Supplier photo: box contents flat-lay{% endcase %}</div>{%- endif -%}
+      {%- endfor -%}
+    </div>
+    <form class="order c5b" action="{{ routes.cart_add_url }}" method="post" data-lu-order>
+      <h2 style="font-size:clamp(26px,2.6vw,36px)">{{ p.title }}</h2>
+      <p class="price" data-lu-price>{{ v.price | money_without_trailing_zeros }}</p>
+      <p>Shave less with a weekly light routine at home. For dark hair on light to medium skin – legs, underarms, bikini line, chest and shoulders. Ships from the EU in {{ section.settings.delivery_days }} working days.</p>
+      {%- if p.has_only_default_variant -%}
+        <input type="hidden" name="id" value="{{ v.id }}">
+      {%- else -%}
+        <fieldset>
+          <legend class="label">Choose</legend>
+          {%- for variant in p.variants -%}
+            <label class="variant"><input type="radio" name="id" value="{{ variant.id }}" data-price="{{ variant.price | money_without_trailing_zeros }}" {% if variant.id == v.id %}checked{% endif %} {% unless variant.available %}disabled{% endunless %}>
+              <span>{{ variant.title }}{% if variant.compare_at_price > variant.price %}<small>Save {{ variant.compare_at_price | minus: variant.price | money_without_trailing_zeros }}</small>{% endif %}</span>
+              <b>{{ variant.price | money_without_trailing_zeros }}</b></label>
+          {%- endfor -%}
+        </fieldset>
+      {%- endif -%}
+      <button class="btn" type="submit" {% unless p.available %}disabled{% endunless %}>{% if p.available %}Get Lumora – <span data-lu-btn>{{ v.price | money_without_trailing_zeros }}</span>{% else %}Sold out{% endif %}</button>
+      <p class="status" role="status" data-lu-status></p>
+      <ul class="ticks">
+        <li><b>Long-lasting hair reduction</b> – regular sessions for less regrowth over time; maintenance keeps results.</li>
+        <li><b>{{ section.settings.energy_levels }} adjustable levels</b> – start low, go up when you're ready.</li>
+        <li><b>{{ section.settings.flashes }} flashes</b> – one device for the whole body.</li>
+        <li><b>Built-in safety</b> – {{ section.settings.sensor_short }}, goggles included.</li>
+        <li><b>Who it fits</b> – works on dark hair; not for blonde, red or grey hair or very dark skin.</li>
+        <li><b>In the box:</b> {{ section.settings.in_the_box }}</li>
+      </ul>
+      <p class="muted" style="font-size:14px">14-day right of withdrawal · {{ section.settings.warranty }} warranty + statutory 2-year legal guarantee</p>
+    </form>
+  </div>
+</section>
+
+<div class="bar"><a class="btn" href="#lu-buy-{{ section.id }}">Get Lumora – {{ v.price | money_without_trailing_zeros }}</a></div>
+
+<script>
+(() => {
+  const root = document.getElementById('lu-{{ section.id }}');
+  const form = root.querySelector('[data-lu-order]'); if (!form) return;
+  form.querySelectorAll('input[name="id"][type="radio"]').forEach(r => r.addEventListener('change', () => {
+    form.querySelector('[data-lu-price]').textContent = r.dataset.price;
+    const b = form.querySelector('[data-lu-btn]'); if (b) b.textContent = r.dataset.price;
+  }));
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]'), st = form.querySelector('[data-lu-status]');
+    const id = (form.querySelector('input[name="id"]:checked') || form.querySelector('input[name="id"]')).value;
+    btn.disabled = true; st.textContent = 'Adding to cart…';
+    try {
+      const res = await fetch('{{ routes.cart_add_url }}.js', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ items: [{ id: Number(id), quantity: 1 }] }) });
+      if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.description || 'Could not add to cart'); }
+      window.location.href = '{{ routes.cart_url }}';
+    } catch (err) { st.textContent = err.message; btn.disabled = false; }
+  });
+})();
+</script>
+</div>
+
+{% schema %}
+{
+  "name": "Lumora product page",
+  "tag": "div",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product (leave empty on a product template)" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero photo (lifestyle)" },
+    { "type": "text", "id": "delivery_days", "label": "Delivery working days", "default": "[X]" },
+    { "type": "text", "id": "warranty", "label": "Warranty", "default": "[WARRANTY]" },
+    { "type": "text", "id": "energy_levels", "label": "Energy levels", "default": "[ENERGY_LEVELS]" },
+    { "type": "text", "id": "flashes", "label": "Flashes", "default": "[FLASHES]" },
+    { "type": "text", "id": "sensor_line", "label": "Sensor sentence (step 2)", "default": "[SKIN_SENSOR]" },
+    { "type": "text", "id": "sensor_short", "label": "Sensor short (bullet)", "default": "[SKIN_SENSOR]" },
+    { "type": "text", "id": "session_line", "label": "Session length sentence", "default": "Approx. [SESSION_MINUTES] for [AREA]." },
+    { "type": "text", "id": "contraindications", "label": "Contraindications (from manual)", "default": "[CONTRAINDICATIONS]" },
+    { "type": "text", "id": "in_the_box", "label": "In the box", "default": "[IN_THE_BOX]" }
+  ],
+  "presets": [{ "name": "Lumora product page" }]
+}
+{% endschema %}
