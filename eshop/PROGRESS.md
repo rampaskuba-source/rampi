@@ -60,3 +60,4 @@
 - 2026-11-30: Research IPL hotov (research/ipl-epilator/, 4 docs). Web unisex, test 2 sady ženy + 1 muži. Zákaz slov permanent/painless. Citace z výtahů vyhledávače – ověřit. Den 1 hotov.
 - 2026-11-30: Dodavatel IPL (produkt/ipl-dodavatel.md): nic neověřeno. Doporučen CJdropshipping sklad DE/PL (cena za loginem). Cena 99 €, 2 ks 179 €, strop nákupu 33 €. Syncee/InnovaGoods neprojde (63 €, BigBuy). Připojený Shopify obchod má jiné projekty – čeká se, zda nový obchod Lumora.
 - 2026-12-01: Plán reklam Lumora (reklamy/lumora-plan.md): 3 sady (ženy×2, muži), BE CPA 61,81 € (s DPH ~44,6 €), 12 obrázkových konceptů, 9 TT hooků. Čeká na kritika a dodavatele.
+- 2026-12-01: Právní texty EN hotové (pravni/en/). RIZIKO: IPL spadá pod MDR příloha XVI – nutné prohlášení o shodě + certifikát notifikované osoby od dodavatele, jinak neprodávat. GPSR: odpovědná osoba v EU, varování v místních jazycích. OSS DPH nejspíš od 1. prodeje.
